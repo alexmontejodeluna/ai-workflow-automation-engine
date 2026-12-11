@@ -1,0 +1,87 @@
+# Enterprise AI Workflow Automation Engine (`ai-workflow-automation-engine`)
+
+![Enterprise AI Workflow Automation Overview](assets/workflow_engine_overview.png)
+
+## Why This Project Exists
+
+Connecting AI extraction to internal ERP/CRM webhooks without durable workflow engineering causes silent operational damage:
+
+- **Duplicate webhook redeliveries** post the same invoice twice into accounting.
+- **Unvalidated LLM outputs** push arithmetic mismatches (`subtotal + VAT != total`) or unapproved suppliers directly to downstream systems.
+- **Transient HTTP `503` timeouts** silently drop valid workflows, while high-value or low-confidence extractions need a **Human-in-the-Loop (HITL)** approval queue before posting.
+
+**`ai-workflow-automation-engine`** wraps AI document intake behind a deterministic, Dockerized FastAPI workflow state machine backed by SQLite:
+
+```text
+Structured Intake Event
+   │
+   ├─► SHA-256 Idempotency Ledger (SQLite) ──► Seen key? ──► DUPLICATE_SKIPPED (0 double bookings)
+   │
+   ├─► Business-Rule & Confidence Gate
+   │     ├─► Unknown Vendor / Arithmetic Mismatch / Bad Amount ──► Dead-Letter Queue (DLQ)
+   │     └─► Total ≥ €10,000 or Confidence < 0.85               ──► HITL Approval Queue
+   │
+   └─► Bounded Retry Dispatcher (max_retries=3) ──► ERP Webhook
+         ├─► 200 OK (1st try or retry recovery) ──► COMPLETED
+         └─► Exhausted / 422                    ──► Dead-Letter Queue (replayable via /v1/dlq/replay)
+```
+
+---
+
+## Verified 150-Event Operational Benchmark Results
+
+Evaluated via `python -m workflow_engine.cli benchmark` (`90` routine STP · `20` duplicate webhook redeliveries · `15` transient ERP `503` faults · `10` permanent rule violations · `15` HITL high-value/low-confidence items):
+
+| Architecture | Valid STP Completion | Duplicate ERP Postings | Invalid / Unapproved Postings | Transient 503 Recovery | DLQ Capture | HITL Intercept | Batch Rework Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `naive_direct_webhook` | `85.7%` | `20` | `25` | `0.0%` | `0.0%` | `0.0%` | `€2,295` |
+| `rules_only_no_idempotency` | `85.7%` | `20` | `0` | `0.0%` | `0.0%` | `100.0%` | `€1,170` |
+| **`resilient_idempotent_engine`** | **`100.0%`** | **`0`** | **`0`** | **`100.0%`** | **`100.0%`** | **`100.0%`** | **`€0`** |
+
+---
+
+## Honest Limitations
+
+- **Simulated ERP Webhook & Stream:** The 150-event stream and ERP webhook receiver (`SimulatedErpWebhookServer`) are deterministic offline fixtures designed for reproducible state-machine testing; production deployments should swap in PostgreSQL row-level locks (`INSERT ... ON CONFLICT DO NOTHING`) and an external message broker for horizontal multi-worker scaling.
+- **Rework Cost Model:** Rework cost (`€45` per duplicate/bad ERP posting, `€18` per dropped transient event) is an illustrative operational parameter rather than an empirical accounting audit.
+
+---
+
+## Quickstart & Docker
+
+### Run Locally + Benchmark + Pytest
+
+```bash
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+.venv\Scripts\python.exe -m workflow_engine.cli benchmark --out-dir outputs --chart assets/workflow_engine_overview.png
+.venv\Scripts\python.exe -m pytest -v
+```
+
+### Run FastAPI Service
+
+```bash
+.venv\Scripts\python.exe -m workflow_engine.cli serve --host 127.0.0.1 --port 8092
+```
+
+### Docker
+
+```bash
+docker build -t ai-workflow-automation-engine .
+docker run --rm -p 8092:8092 ai-workflow-automation-engine
+```
+
+| Endpoint | Purpose |
+| --- | --- |
+| `POST /v1/workflows/intake` | Submit structured workflow event with idempotent deduplication & routing |
+| `GET /v1/workflows/approvals` | List pending/approved HITL items (`>= €10k` or low confidence) |
+| `POST /v1/workflows/approvals/{workflow_id}/approve` | Approve & dispatch cleanly to ERP |
+| `GET /v1/dlq` & `POST /v1/dlq/replay` | Inspect & replay failed items |
+| `GET /v1/metrics` & `GET /healthz` | Ledger state counts & liveness |
+
+---
+
+## Author
+
+**Alejandro Montejo de Luna** — AI Engineer | Data Analytics | Cybersecurity  
+MIT License — see [LICENSE](LICENSE).
