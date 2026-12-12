@@ -1,0 +1,41 @@
+name: ERP acknowledgement recovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/erp_recovery/**'
+      - '.github/workflows/erp-recovery.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  receiver-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: examples/erp_recovery
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Run unit and concurrency tests
+        run: python3 -m unittest -v
+      - name: Recompute and compare the receiver audit
+        run: |
+          python3 experiment.py --check > measured.json
+          cat measured.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          measured = json.loads(Path("measured.json").read_text())
+          print("## Receiver audit · 100 synthetic invoices per strategy\n")
+          print("| Strategy | Write calls | Lookups | Confirmed | ERP rows | Extra | Missing |")
+          print("| --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+          for mode, data in measured.items():
+              r = data["after_read_recovery"]
+              fields = ["write_calls", "lookups", "confirmed", "erp_rows", "extra_rows", "missing"]
+              print("| " + " | ".join([mode] + [str(r[k]) for k in fields]) + " |")
+          PY

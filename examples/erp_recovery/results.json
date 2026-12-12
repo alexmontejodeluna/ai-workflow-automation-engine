@@ -1,0 +1,82 @@
+{
+  "blind_retry": {
+    "first_pass": {
+      "write_calls": 130,
+      "lookups": 0,
+      "erp_rows": 120,
+      "extra_rows": 20,
+      "missing": 0,
+      "confirmed": 100,
+      "unresolved": 0
+    },
+    "after_read_recovery": {
+      "write_calls": 130,
+      "lookups": 0,
+      "erp_rows": 120,
+      "extra_rows": 20,
+      "missing": 0,
+      "confirmed": 100,
+      "unresolved": 0
+    }
+  },
+  "keyed_retry": {
+    "first_pass": {
+      "write_calls": 130,
+      "lookups": 0,
+      "erp_rows": 100,
+      "extra_rows": 0,
+      "missing": 0,
+      "confirmed": 100,
+      "unresolved": 0
+    },
+    "after_read_recovery": {
+      "write_calls": 130,
+      "lookups": 0,
+      "erp_rows": 100,
+      "extra_rows": 0,
+      "missing": 0,
+      "confirmed": 100,
+      "unresolved": 0
+    }
+  },
+  "lookup_then_key": {
+    "first_pass": {
+      "write_calls": 108,
+      "lookups": 30,
+      "erp_rows": 98,
+      "extra_rows": 0,
+      "missing": 2,
+      "confirmed": 95,
+      "unresolved": 5
+    },
+    "after_read_recovery": {
+      "write_calls": 110,
+      "lookups": 35,
+      "erp_rows": 100,
+      "extra_rows": 0,
+      "missing": 0,
+      "confirmed": 100,
+      "unresolved": 0
+    }
+  },
+  "legacy_lookup": {
+    "first_pass": {
+      "write_calls": 100,
+      "lookups": 30,
+      "erp_rows": 90,
+      "extra_rows": 0,
+      "missing": 10,
+      "confirmed": 87,
+      "unresolved": 13
+    },
+    "after_read_recovery": {
+      "write_calls": 100,
+      "lookups": 43,
+      "erp_rows": 90,
+      "extra_rows": 0,
+      "missing": 10,
+      "confirmed": 90,
+      "unresolved": 10
+    }
+  }
+}

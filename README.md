@@ -4,6 +4,8 @@
 
 Start with the temporary ERP failure. Select **Reenviar factura** to see two delivery attempts and one posting, then switch to **Soporte** to check access controls. The browser runs a trained classifier and invoice rules with synthetic inputs. The example uses a simulated ERP and a recorded Qwen suggestion. The Python version can call Ollama locally.
 
+**[What if the ERP commits but its reply never arrives?](examples/erp_recovery)** Four recovery strategies, 100 synthetic invoices each. Blind retries produced 20 extra postings. The legacy strategy avoided duplicates but left 10 invoices unresolved. [Inspect the measured results](examples/erp_recovery/results.json).
+
 ![Enterprise AI Workflow Automation Overview](assets/workflow_engine_overview.png)
 
 ## Why This Project Exists
