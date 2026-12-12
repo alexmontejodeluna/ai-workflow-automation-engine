@@ -1,5 +1,7 @@
 # Invoice lab · From intake to an ERP posting
 
+**[Probar demo · Launch in the browser](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/625f7ca8c638f08fe83083e0b608d691221aa4d1/examples/invoice_lab/web/index.html)**
+
 Four Python projects share one synthetic invoice. Start with **retry**, replay the invoice and check the number of postings. Next switch to **support**. The access check stops the flow before classification. No external ERP, actual credentials, financial records or customer data are needed.
 
 [Verified Qwen run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/48916690092) · [12 tests](test_pipeline.py) · [Browser parity check](verify_web.py)

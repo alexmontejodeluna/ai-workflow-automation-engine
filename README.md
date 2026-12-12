@@ -1,5 +1,9 @@
 # Enterprise AI Workflow Automation Engine (`ai-workflow-automation-engine`)
 
+**[Probar demo · Try the interactive invoice lab](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/625f7ca8c638f08fe83083e0b608d691221aa4d1/examples/invoice_lab/web/index.html)** · [Python implementation](examples/invoice_lab) · [Verified Ollama run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/48916690092)
+
+Start with the temporary ERP failure. Select **Reenviar factura** to see two delivery attempts and one posting, then switch to **Soporte** to check access controls. The browser runs a trained classifier and invoice rules with synthetic inputs. The example uses a simulated ERP and a recorded Qwen suggestion. The Python version can call Ollama locally.
+
 ![Enterprise AI Workflow Automation Overview](assets/workflow_engine_overview.png)
 
 ## Why This Project Exists
