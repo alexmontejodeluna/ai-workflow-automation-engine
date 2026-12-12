@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Facturas y ERP · Alejandro Montejo de Luna</title>
+<meta name="description" content="Prueba un flujo de facturas con clasificación de texto, permisos por rol y control de duplicados. Datos de prueba.">
+<link rel="stylesheet" href="style.css"><script defer src="model.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#115849"/><path d="M9 10h17M9 17h10M9 24h6M20 24l3 3 6-8" fill="none" stroke="#adf0cc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Facturas y ERP</div>
+<nav><a class="by" href="https://github.com/alexmontejodeluna">Alejandro Montejo de Luna</a><a class="code" href="https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/invoice_lab"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18" fill="none" stroke="currentColor" stroke-width="2"/></svg>Ver código</a></nav>
+</div></header>
+<main class="wrap">
+<div class="head"><div><h1>¿Se registra esta factura?</h1>
+<p>Elige un caso o cambia los datos para ver qué decide el sistema.</p></div>
+<span id="mode">Datos sintéticos · ERP simulado</span></div>
+<div class="bench">
+<section class="inputs" aria-labelledby="sampleLabel">
+<div class="control"><label id="sampleLabel" for="scenario">Caso de prueba</label>
+<select id="scenario"><option value="retry">Fallo temporal del ERP</option><option value="normal">Factura válida</option><option value="duplicate">Envío duplicado</option><option value="approval">Importe elevado</option><option value="low">Lectura poco fiable</option><option value="invalid">Descuadre del total</option><option value="denied">Acceso de soporte</option><option value="block">Credencial detectada</option><option value="ambiguous">Solicitud ambigua</option><option value="permanent">Rechazo del ERP</option></select></div>
+<div class="receipt">
+<div class="pair supplier"><strong>Alba Components SL</strong><span>INV-14000</span></div>
+<div class="pair"><label for="amount">Base imponible (€)</label><input id="amount" type="number" min="1" max="100000" step="0.01" value="2500"></div>
+<div class="pair"><span>IVA del 21 %</span><span id="vat"></span></div>
+<div class="pair total"><strong>Total declarado</strong><b id="total"></b></div>
+<div id="delta" hidden>Diferencia de 50 € respecto a la suma.</div>
+</div>
+<div class="pair"><label for="quality">Confianza de lectura</label><b id="qval"></b></div>
+<input id="quality" type="range" min="0" max="100" step="1" value="98">
+<fieldset><legend>Perfil de acceso</legend><div class="roles"><label><input type="radio" name="role" value="finance" checked><span>Finanzas</span></label><label><input type="radio" name="role" value="support"><span>Soporte</span></label></div></fieldset>
+<div class="pair end"><button id="reset" type="button" class="link">Restablecer caso</button><button id="replay" type="button">Reenviar factura</button></div>
+</section>
+<section class="results" aria-label="Resultado y decisiones">
+<div class="summary" aria-live="polite"><div id="state"></div><p id="reason"></p>
+<div class="metrics"><div><span>Asientos</span><strong id="post"></strong></div><div><span>Intentos de envío</span><strong id="tries"></strong></div><div><span>Duplicados evitados</span><strong id="dup"></strong></div></div>
+<button id="approve" type="button" hidden>Simular aprobación</button></div>
+<div class="trace"><div class="pair"><h2>Registro de decisiones</h2><button class="link" id="download" type="button">Descargar JSON</button></div>
+<ol id="steps"></ol></div>
+</section></div>
+<details><summary>Qué se ejecuta y qué se simula</summary>
+<div id="about"><p id="runtime"></p>
+<p>La confianza de lectura es un dato de entrada. La puntuación del clasificador se calcula aparte sobre un ticket en inglés. El modelo se entrenó con 900 solicitudes sintéticas y se calibró con otras 300. La puntuación de un ejemplo no mide la precisión del sistema.</p>
+<p>El ERP es de prueba. Los perfiles ilustran permisos y la aprobación representa la intervención de una persona. Cada cambio inicia un ensayo independiente. Reenviar reproduce la entrega repetida de la misma factura dentro de ese ensayo.</p>
+<p>Se requiere revisión desde 10.000 € o con una confianza de lectura inferior al 85 %. En la vía automática se reintenta un fallo temporal. Tras una aprobación manual, un fallo se deriva a incidencias.</p>
+<a href="https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/invoice_lab">Consultar el código Python y las pruebas</a></div>
+</details>
+<footer>Alejandro Montejo de Luna <span>Ingeniería de IA · Córdoba</span></footer>
+</main></body></html>

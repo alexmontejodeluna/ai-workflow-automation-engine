@@ -2,6 +2,10 @@
 
 Four Python projects share one synthetic invoice. Start with **retry**, replay the invoice and check the number of postings. Next switch to **support**. The access check stops the flow before classification. No external ERP, actual credentials, financial records or customer data are needed.
 
+[Verified Qwen run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/48916690092) · [12 tests](test_pipeline.py) · [Browser parity check](verify_web.py)
+
+The browser runs the exported classifier and the invoice rules locally. Access decisions and pseudonymised examples are fixtures exported by Python. The ambiguous case shows a labelled recording of the linked Ollama run. Open `web/index.html` offline, or follow the steps below for live Python.
+
 ## Reproduce the experiment
 
 Use Python 3.11 or 3.12 in a clean virtual environment, from this directory.
@@ -25,6 +29,16 @@ python pipeline.py --ollama --require-ollama
 ```
 
 The strict command fails if the model fails to generate tokens. Only the ambiguous, pseudonymised ticket reaches the local chat endpoint. The strict JSON enum can suggest a team. Every ambiguous case still goes to a human. No model is allowed to approve an invoice or submit SQL. An offline model, timeout or invalid result produces no recommendation.
+
+## Interactive mode
+
+```sh
+python export.py
+python verify_web.py
+python serve.py
+```
+
+The optional parity check requires Node.js and compares 154 Python/browser outcomes, excluding the offline LLM note. The server binds to 127.0.0.1:8765 and only accepts a limited set of synthetic options. Start Ollama before serving to run a fresh inference when selecting **Solicitud ambigua**. Without Ollama, the user sees an explicit unavailable state.
 
 ## Design and limits
 
