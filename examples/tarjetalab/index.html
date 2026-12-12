@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Genera datos de tarjetas ficticias para probar pagos en Stripe. Copia campos individuales o exporta lotes a CSV y JSON."><title>TarjetaLab · Generador de tarjetas de prueba</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f6f7fb;--paper:#fff;--ink:#13182d;--sub:#626b81;--border:#e2e5ef;--brand:#6242e5;--deep:#4b31ba;--light:#f2efff;--panel:#f8f8fc;--pale:#f1f0fa;--muted:#eef0f6;--green:#10785a;--mint:#e7f8f1;--shadow:0 6px 26px #1e225407,0 1px 3px #1e225404}
+html[data-theme=dark]{color-scheme:dark;--bg:#111320;--paper:#1a1d2c;--ink:#f3f5ff;--sub:#aeb6cf;--border:#32374a;--brand:#ad9bff;--deep:#c5bafa;--light:#322b54;--panel:#1f2336;--pale:#26283d;--muted:#2a2e43;--green:#70e1ba;--mint:#153931;--shadow:0 7px 28px #0001}
+body{margin:0;color:var(--ink);background:var(--bg);font:1rem/1.45 'Segoe UI Variable','Segoe UI',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button{border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;transition:background .16s,box-shadow .16s,transform .16s,color .16s}button:active:not(:disabled){transform:translateY(1px)}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #9a80ff;outline-offset:3px}button:hover:not(:disabled){color:var(--brand)}svg{display:block;flex-shrink:0}svg.i{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}a{color:var(--brand)}[hidden]{display:none!important}.wrap{max-width:1100px;width:calc(100% - 88px);margin:auto}header{background:var(--paper);border-bottom:1px solid var(--border)}header .wrap,.row,.logo,.hgroup,.tools,.opts,footer{display:flex;align-items:center}header .wrap,.row,.hgroup,footer{justify-content:space-between}header .wrap{height:74px}.logo{gap:10px;font-size:1.38rem;letter-spacing:-.06em;font-weight:750}.logo b{font-weight:720;color:var(--brand)}.tools{gap:22px}.tools button{font-size:.92rem;color:var(--sub)}.tools .icon{border:1px solid var(--border);border-radius:11px;width:39px;height:39px}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,3.15vw,2.52rem);font-weight:700;letter-spacing:-.051em;line-height:1.17}h2{font-size:1.19rem;letter-spacing:-.026em;display:flex;align-items:center;gap:10px;font-weight:650}h2 .i{color:var(--brand);width:21px;height:21px}p{color:var(--sub)}.intro{margin:38px 0 27px;gap:18px}.intro p{margin-top:8px;font-size:1.03rem}.tag{display:inline-flex;align-items:center;gap:7px;line-height:1.3;border-radius:20px;padding:8px 13px;color:var(--green);font-size:.875rem;font-weight:590;background:var(--mint);white-space:nowrap}.tag .i{width:17px;height:17px}
+.panel{box-shadow:var(--shadow);border:1px solid var(--border);border-radius:22px;background:var(--paper)}.generator{display:grid;grid-template-columns:46% 54%;overflow:hidden}.form{padding:32px 38px;display:flex;flex-direction:column;gap:22px}.label{display:block;font-weight:600;font-size:.925rem;margin-bottom:9px}.networks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.net{border:1px solid var(--border);border-radius:11px;height:57px;background:#fff;position:relative}.net:hover{box-shadow:0 0 0 1px #afa5f9}.net[aria-pressed=true]{border:2px solid #7655f4;background:#f5f3ff}.net[aria-pressed=true]:after{content:'';position:absolute;right:-5px;top:-6px;background:#7048ed url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath stroke='white' stroke-width='2.3' stroke-linejoin='round' stroke-linecap='round' d='m5 10 3 3 7-7'/%3E%3C/svg%3E") center/17px no-repeat;border-radius:50%;width:18px;height:18px;border:2px solid var(--paper)}.net svg{width:61%;max-width:63px;height:32px}.net[data-b=mc] svg{width:47px}.net[data-b=amex] svg{width:48px}.net[data-b=discover] svg{width:78%;max-width:72px}
+.select{position:relative}.select>svg{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;right:15px;color:var(--sub)}.select .status{left:15px;color:var(--green);display:flex;position:absolute;top:50%;transform:translateY(-50%);pointer-events:none}.status[data-kind=bad]{color:#e16a48}.status[data-kind=auth]{color:var(--brand)}
+select{width:100%;height:49px;appearance:none;background:var(--paper);border:1px solid var(--border);border-radius:11px;font-size:.96rem;padding:0 39px 0 44px}select:hover,.step:hover,.base:hover:not(:disabled){border-color:#afa5f9}.hint{font-size:.875rem;margin-top:8px}.quantity{gap:8px}.step{display:flex;align-items:center;border:1px solid var(--border);height:45px;border-radius:10px}.step button{width:42px;height:100%}.step .i{height:17px}.step input{border:0;background:none;width:47px;font-weight:600;text-align:center;appearance:textfield;-moz-appearance:textfield}.step input::-webkit-inner-spin-button,.step input::-webkit-outer-spin-button{appearance:none}.opts{gap:8px}.opts button{font-size:.925rem;color:var(--sub);border:1px solid var(--border);width:49px;height:45px;border-radius:10px}.opts button[aria-pressed=true]{background:var(--light);color:var(--brand);border-color:var(--brand)}
+.primary{width:100%;min-height:51px;border-radius:12px;background:linear-gradient(100deg,#6944eb,#5936d8);box-shadow:0 5px 12px #5032ce25;color:white;gap:10px;font-size:1rem}.primary:hover:not(:disabled){color:white;background:#4f2dc5;box-shadow:0 5px 15px #5235c841}.form>.primary{margin-top:3px}.primary .i{width:21px;height:21px}
+.preview{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:32px 26px 30px;background:radial-gradient(ellipse at 50% 49%,#9272eb22,transparent 71%),linear-gradient(145deg,var(--panel),var(--pale));border-left:1px solid var(--border)}.previewInner{width:min(100%,430px)}.prehead{margin-bottom:20px}.prehead h2{color:var(--sub);font-size:.95rem;font-weight:550;letter-spacing:0}.swatches{display:flex;gap:7px}.swatch{width:24px;height:24px;border-radius:50%;position:relative;border:3px solid transparent;background-clip:padding-box!important}.swatch[aria-pressed=true]{box-shadow:0 0 0 1.6px var(--ring)}
+.scene{width:100%;container-type:inline-size;perspective:1300px}.card{width:100%;aspect-ratio:1.624;position:relative;color:white;border-radius:4.7cqw;isolation:isolate;box-shadow:0 22px 23px -17px #20115265,0 7px 14px #27126215;background:radial-gradient(ellipse at 85% 102%,var(--a) 0%,transparent 55%),radial-gradient(ellipse at 0% 15%,var(--b),transparent 77%),linear-gradient(140deg,var(--a),var(--d) 76%);overflow:hidden}.card:after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff42;pointer-events:none}.waves{position:absolute;width:100%;height:100%;inset:0;z-index:-1}.cardTop{position:absolute;top:9%;left:6.5%;right:6.5%}.test{display:flex;align-items:center;gap:1.7cqw;font-size:2.6cqw;font-weight:620;letter-spacing:.13em}.test>svg{width:6.3cqw;height:5.7cqw}.cardBrand svg{width:16cqw;height:7.7cqw}.chip{position:absolute;top:29.5%;left:6.7%;display:flex;align-items:center;gap:2.4cqw}.chip svg:first-child{width:12.5cqw;height:9.6cqw}.chip svg+svg{width:4.9cqw;height:6.2cqw}
+.num{position:absolute;top:52.4%;left:6.4%;right:6.4%;display:flex;justify-content:space-between;font:500 5.94cqw/1.2 'Cascadia Mono',Consolas,'Courier New',monospace;letter-spacing:.033em;font-variant-numeric:tabular-nums;text-shadow:0 2px 3px #0002;gap:0}.num:hover:not(:disabled),.data:hover:not(:disabled){color:white;text-shadow:0 0 10px #fffd}.details{position:absolute;bottom:9%;left:6.5%;right:6.5%;display:grid;grid-template-columns:1fr 23% 12%;gap:3%}.data{display:block;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase;letter-spacing:.045em;font-size:3.72cqw;line-height:1.3}.data small{display:block;color:#fffd;text-transform:uppercase;font-size:2.46cqw;letter-spacing:.09em;margin-bottom:.75cqw;font-weight:500}.copybar{margin-top:25px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.base{color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:10px;min-height:43px;line-height:1.2;padding:0 14px;font-size:.91rem;box-shadow:0 2px 3px #1d234506}.base svg.i{height:17px;width:17px}.base:hover{background:var(--panel)}.copybar .base{padding:0 6px}
+.history{margin-top:24px}.bar{padding:21px 28px;gap:12px}.count{font-size:.87rem;font-weight:600;line-height:1;padding:5px 8px;letter-spacing:0;border-radius:7px;background:var(--light);color:var(--brand)}.icon{height:35px;width:35px;border-radius:9px;color:var(--sub)}.icon:hover{background:var(--light)}.actions{display:flex;gap:12px;align-items:center;position:relative}.actions .base{min-height:38px;font-size:.875rem;padding:0 12px}.menu{position:absolute;right:0;top:calc(100% + 6px);width:195px;z-index:10;background:var(--paper);padding:6px;border-radius:12px;box-shadow:0 8px 20px #11163522;border:1px solid var(--border)}.menu button{width:100%;text-align:left;justify-content:flex-start;padding:11px 12px;border-radius:7px;font-size:.91rem}.menu button:hover{background:var(--light)}table{width:100%;text-align:left;border-spacing:0}td,th{padding:14px 8px;border-top:1px solid var(--border);white-space:nowrap}th{font-size:.835rem;color:var(--sub);font-weight:550;background:var(--panel);padding-top:11px;padding-bottom:11px}td{font-size:.91rem}tr:last-child td:first-child{border-bottom-left-radius:22px}tr:last-child td:last-child{border-bottom-right-radius:22px}td:first-child,th:first-child{padding-left:28px}td:last-child,th:last-child{padding-right:23px;text-align:right}td button{font-weight:500;min-height:32px}.show{gap:11px;text-align:left;font-family:Consolas,'Courier New',monospace;font-size:.935rem}.show svg{background:white;border:1px solid #e6e8ed;padding:4px;width:42px;height:28px;border-radius:6px}.sel td{background:color-mix(in srgb,var(--brand) 4%,var(--paper))}.sel td:first-child{box-shadow:inset 3px 0 0 var(--brand)}td .tag{padding:5px 10px;font-size:.81rem;font-weight:540}td .tag[data-kind=bad]{background:#ffefeb;color:#ab4120}td .tag[data-kind=auth]{color:var(--deep);background:var(--light)}td .icon{width:34px}td .i{width:17px;height:17px}.empty{padding:23px 20px 34px;text-align:center}.empty .i{width:33px;height:33px;color:var(--brand);margin:0 auto 10px}.empty b{display:block;margin-bottom:4px}.load{display:flex;justify-content:center;padding:15px;border-top:1px solid var(--border);font-size:.93rem;color:var(--brand)}
+footer{gap:14px;padding:23px 0 38px;font-size:.875rem;color:var(--sub)}footer span{display:inline-flex;gap:7px;align-items:center}footer .i{width:16px;height:16px}footer a{color:var(--sub);font-weight:500;text-underline-offset:3px}dialog{background:var(--paper);border-radius:20px;color:var(--ink);border:1px solid var(--border);padding:26px 30px 31px;width:min(455px,92vw);box-shadow:0 10px 40px #10122524}dialog::backdrop{background:#12153170;backdrop-filter:blur(3px)}dialog p,dialog ol{margin:17px 0 0}dialog li{padding-left:3px;margin:12px 0}dialog ol{padding-left:22px;color:var(--sub)}dialog textarea{width:100%;height:100px;margin-top:15px}.toast{position:fixed;left:50%;bottom:23px;z-index:20;transform:translateX(-50%);color:white;background:#202039;display:flex;align-items:center;justify-content:center;gap:14px;padding:14px 20px;border-radius:14px;box-shadow:0 5px 20px #0002;font-size:.95rem;max-width:94%;width:max-content}.toast button{color:#d0c3ff}
+@media(min-width:951px){.form{justify-content:center;gap:23px}.form>.primary{margin-top:4px}}
+@media(max-width:1050px){.wrap{width:calc(100% - 48px)}.form{padding:29px;gap:21px}.opts button{width:40px}.preview{padding:26px}.show{font-size:.905rem}.opts{gap:6px}}
+@media(max-width:920px){.wrap{width:calc(100% - 36px)}.generator{grid-template-columns:46.5% 53.5%}.form{padding:22px;gap:17px}.preview{padding:20px}.opts button{width:37px}.step input{width:33px}.step button{width:34px}.networks{gap:7px}.net{height:50px}.copybar .base{font-size:.86rem}.show{font-size:.88rem}.net[data-b=discover] svg{width:85%}.holder{display:none}.intro{margin:30px 0 24px}.intro p{font-size:.97rem}td:first-child,th:first-child{padding-left:18px}td:last-child,th:last-child{padding-right:15px}}
+@media(max-width:740px){header .wrap{height:62px}.logo{font-size:1.2rem;gap:8px}.logo>svg{width:32px}.tools{gap:12px}.tools .icon{border:0;width:35px}.tools .help{height:36px;width:32px}.help span{display:none}.generator{grid-template-columns:1fr}.wrap{max-width:530px;width:calc(100% - 32px)}.intro .tag{display:none}.intro{margin:24px 0 18px}.intro p{font-size:.95rem;margin-top:6px}h1{font-size:clamp(1.7rem,7.2vw,2.1rem)}.preview{border:0;border-top:1px solid var(--border);padding:20px}.form{gap:16px;padding:21px 20px}.form h2{display:none}.label{font-size:.9rem;margin-bottom:7px}.networks{gap:9px}.net{height:49px}.step{height:41px}.opts button{height:41px;width:44px}.step input{width:41px}.step button{width:38px}.form>.primary{margin-top:0;min-height:47px}.prehead{margin-bottom:15px}.copybar{margin-top:18px;gap:8px}.copybar .base{gap:6px;min-height:42px;font-size:.845rem}.history{margin-top:18px}.bar{padding:15px 16px}.bar h2{font-size:1.03rem;gap:7px}.actions{gap:4px}.actions .base{min-height:35px;padding:0 7px;font-size:.82rem}.actions .i{width:17px}.count{font-size:.79rem}.bar h2 .extra{display:none}table,tbody{display:block}tr{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:7px 14px;position:relative;padding:14px 15px;border-top:1px solid var(--border)}thead{display:none}td,td:first-child,td:last-child{padding:0;border:0;font-size:.865rem}.sel td,.sel td:first-child{box-shadow:none;background:none}.sel{background:color-mix(in srgb,var(--brand) 5%,var(--paper))}tr:last-child{border-radius:0 0 22px 22px}td:first-child{grid-column:1/4}.show{font-size:.91rem;gap:8px}.show svg{width:37px;height:26px}td:last-child{position:absolute;right:12px;top:13px}td:nth-child(5){grid-column:1;grid-row:2}td:nth-child(4):before{content:'CVC ';font-size:.75rem;color:var(--sub)}td:nth-child(3),td:nth-child(4){font-variant-numeric:tabular-nums}td .icon{width:29px}td .tag{font-size:.78rem;padding:4px 7px}footer{align-items:flex-start;flex-direction:column;gap:8px;padding:19px 2px 26px;font-size:.825rem}.bar h2{display:block}.count{margin-left:5px}}
+@media(max-width:400px){.wrap{width:calc(100% - 24px)}.form,.preview{padding:17px 14px}.opts button{width:36px}.opts{gap:5px}.step button{width:33px}.step input{width:35px}.copybar .base{font-size:.79rem}.prehead{margin-bottom:12px}tr{padding:12px 10px;gap:7px}.show{font-size:.845rem;gap:6px}td:last-child{right:7px;top:11px}.actions .base svg:last-child{display:none}td .tag{font-size:.74rem}.bar{padding:14px 11px}.bar h2{font-size:.95rem}.net[data-b=mc] svg,.net[data-b=amex] svg{width:40px}}
+@media(max-width:344px){.show svg{display:none}.copybar .base svg{display:none}.opts button{width:32px}tr{grid-template-columns:1fr auto auto}td:last-child{right:3px}td .icon{width:26px}td:nth-child(4):before{content:''}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.card:before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#14132d08 35%,#0a08322e 61%,#0b082f38);z-index:0}.data,.num{text-shadow:0 1px 3px #0e112570}.data small{color:white}.cardTop,.data,.num,.details,.chip{z-index:1}.num{font-weight:550}.cardBrand svg{filter:drop-shadow(0 1px 3px #0e112546)}.cardBrand svg text{text-shadow:none}.status[data-kind=bad]{color:#ce562d}tbody tr{cursor:pointer}tbody tr:hover td{background:var(--panel)}.show:hover{color:var(--brand)}
+@media(max-width:980px){td .tag{white-space:normal;line-height:1.28;max-width:145px}}
+@media(max-width:740px){td .tag{max-width:100%;overflow-wrap:anywhere}tr{grid-template-columns:minmax(0,1fr) auto auto}.data small{font-size:2.9cqw}.data{font-size:3.85cqw}.test{font-size:3cqw}.toast{bottom:12px}}
+@media(max-width:365px){.actions .base{padding:0 6px}.show{font-size:.815rem}.cardBrand svg{width:17cqw}.net svg{max-width:90%}}
+</style></head><body>
+<header><div class="wrap"><div class="logo"><svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true"><rect x="3" y="7" width="32" height="24" rx="6" fill="#ad9dff" transform="rotate(-17 19 19)"/><rect x="6" y="11" width="34" height="25" rx="6" fill="#6946e6" stroke="var(--paper)" stroke-width="2"/><path d="M7 19h32" stroke="#fff" stroke-width="3"/><path d="M13 28h7" stroke="#fff" stroke-linecap="round" stroke-width="2.6"/></svg><span>Tarjeta<b>Lab</b></span></div>
+<div class="tools"><button id="help" class="help" aria-label="Cómo funciona"><i data-i="help"></i><span>Cómo funciona</span></button><button id="theme" class="icon" aria-label="Usar modo oscuro"><i data-i="moon"></i></button></div></div></header>
+<main class="wrap">
+<section class="intro row"><div><h1>Generador de tarjetas</h1><p>Crea tarjetas de prueba para simular pagos en Stripe.</p></div><span class="tag"><i data-i="shield"></i>Modo de prueba</span></section>
+<section class="panel generator" aria-label="Generador de tarjetas de prueba">
+<form class="form" id="settings"><h2><i data-i="tune"></i>Configuración</h2>
+<div><div class="label" id="brandLabel">Marca de tarjeta</div><div class="networks" id="brands" role="group" aria-labelledby="brandLabel"></div></div>
+<div><label class="label" for="scenario">Escenario de pago</label><div class="select"><div class="status" id="status"></div><select id="scenario" aria-describedby="hint"></select><i data-i="down"></i></div><p class="hint" id="hint" hidden></p></div>
+<div><label class="label" for="qty">Cantidad</label><div class="row quantity"><div class="step"><button type="button" aria-label="Restar una tarjeta" id="minus"><i data-i="minus"></i></button><input type="number" id="qty" value="1" min="1" max="50" step="1" inputmode="numeric" required><button type="button" id="plus" aria-label="Añadir una tarjeta"><i data-i="plus"></i></button></div><div class="opts" id="opts"></div></div></div>
+<button class="primary" type="submit"><i data-i="spark"></i><span id="createLabel">Generar tarjeta</span></button></form>
+<div class="preview"><div class="previewInner"><div class="row prehead"><h2>Vista previa</h2><div class="swatches" id="colors" role="group" aria-label="Color de la tarjeta"></div></div>
+<div class="scene"><div class="card" id="card">
+<svg class="waves" viewBox="0 0 800 493" aria-hidden="true" preserveAspectRatio="none"><defs>
+<linearGradient id="wave" x1="0%" y1="0%" x2="95%" y2="15%"><stop stop-color="#fff" stop-opacity=".11"/><stop offset=".46" stop-color="#fff" stop-opacity=".48"/><stop offset=".83" stop-color="var(--glow)" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity=".38"/></linearGradient>
+<linearGradient id="ribbon" x1="0%" x2="87%" y1="100%" y2="0%"><stop stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="var(--glow)" stop-opacity=".35"/></linearGradient>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".67" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path d="M-50 470 Q 320 214 520 293 T930 133 L860 555 H-50Z" fill="#180844" opacity=".17"/>
+<path d="M-30 320 C 250 140 360 591 662 138 Q 732 38 883 0 L820 119 Q 728 111 635 239 C360 574 130 185 -30 320" fill="url(#ribbon)" opacity=".55"/>
+<g id="flow" stroke="url(#wave)" fill="none" stroke-width="1.25"></g>
+<rect width="100%" height="100%" filter="url(#grain)" opacity=".085"/></svg>
+<div class="cardTop row"><div class="test"><svg viewBox="0 0 36 30" aria-hidden="true"><rect x="3" y="4" width="25" height="18" rx="4" stroke="white" fill="none" stroke-width="2.5" transform="rotate(-17 15 13)"/><rect x="7" y="9" width="27" height="19" rx="4" fill="white"/><path d="M8 15h25" stroke="var(--b)" stroke-width="2.7"/></svg>PRUEBA</div><div class="cardBrand" id="cardBrand"></div></div>
+<div class="chip"><svg viewBox="0 0 108 80" aria-hidden="true"><defs><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#e2b474"/><stop offset=".32" stop-color="#fff1bc"/><stop offset=".61" stop-color="#deae65"/><stop offset=".95" stop-color="#ffedac"/></linearGradient></defs><rect x="1" y="1" width="106" height="78" rx="14" fill="url(#gold)" stroke="#ffedb7" stroke-width="2"/><path d="M30 1l14 17h21L79 1M44 18q-8 0-8 8v29q0 7 8 7h20q8 0 8-7V26q0-8-7-8M30 80l14-18m21 0 14 18M1 22h35M1 40h35M1 58h35M72 22h35M72 40h35M72 58h35" stroke="#906b3a" stroke-width="1.7" fill="none"/></svg><svg viewBox="0 0 40 50" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3.6" aria-hidden="true"><path d="M5 18q4 7 0 14M13 13q7 12 0 24M21 8q10 17 0 34M29 3q13 22 0 44"/></svg></div>
+<button class="num" id="number" data-copy="number" aria-label="Copiar número de tarjeta"></button>
+<div class="details"><button class="data" data-copy="holder"><small>Titular</small><span id="holder"></span></button><button class="data" data-copy="expiry"><small>Caduca</small><span id="expiry"></span></button><button class="data" data-copy="cvc"><small>CVC</small><span id="cvc"></span></button></div>
+</div></div>
+<div class="copybar"><button class="base" data-copy="number"><i data-i="copy"></i>Copiar número</button><button class="base" data-copy="all"><i data-i="layers"></i>Copiar todo</button></div>
+</div></div></section>
+<section class="panel history" aria-labelledby="results"><div class="row bar"><h2 id="results"><span>Tarjetas<span class="extra"> generadas</span></span><span class="count" id="count">1</span></h2>
+<div class="actions"><button id="clear" class="icon" title="Vaciar lista" aria-label="Vaciar lista"><i data-i="trash"></i></button><button class="base" id="export" aria-expanded="false" aria-controls="menu"><i data-i="download"></i>Exportar<i data-i="down"></i></button><div class="menu" id="menu" hidden><button data-format="csv"><i data-i="table"></i>Descargar CSV</button><button data-format="json"><i data-i="code"></i>Descargar JSON</button><button data-format="copy"><i data-i="layers"></i>Copiar lista</button></div></div></div>
+<table id="table" aria-label="Resultados de esta sesión"><thead><tr><th>Tarjeta</th><th class="holder">Titular</th><th>Caducidad</th><th>CVC</th><th>Escenario</th><th>Acciones</th></tr></thead><tbody id="rows"></tbody></table>
+<div id="empty" class="empty" hidden><i data-i="card"></i><b>La lista está vacía</b><p>Elige una marca y pulsa «Generar tarjeta».</p></div><div class="load" id="more" hidden><button id="next">Ver más tarjetas</button></div>
+</section>
+<footer><span><i data-i="lock"></i>Solo para pruebas. Los datos se borran al recargar.</span><a href="https://docs.stripe.com/testing?locale=es-ES" target="_blank" rel="noopener noreferrer">Documentación de Stripe</a></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h2 id="guideTitle">Cómo funciona</h2><button class="icon" data-close aria-label="Cerrar"><i data-i="close"></i></button></div>
+<ol><li>Elige una marca y un escenario. Los casos de error y 3D Secure utilizan tarjetas Visa de prueba.</li><li>Selecciona entre 1 y 50 tarjetas por tanda. La primera tarjeta de ejemplo ya está lista para copiar.</li><li>Pulsa <strong>Generar</strong> para añadirlas a la lista. Toca cualquier dato de la vista previa para copiarlo, o pulsa una fila para volver a verla.</li></ol><p>Stripe asigna un número fijo a cada caso. Cambian el titular ficticio, la fecha futura y el CVC. Incluso para simular una tarjeta caducada se utiliza una fecha futura.</p><p>Utiliza estos datos únicamente en formularios de prueba de Stripe. La app funciona en tu navegador y no procesa pagos.</p></dialog>
+<dialog id="manual" aria-labelledby="manualTitle"><div class="row"><h2 id="manualTitle">Copia manual</h2><button class="icon" data-close aria-label="Cerrar"><i data-i="close"></i></button></div><p>Selecciona los datos y usa la opción de copiar de tu dispositivo.</p><textarea id="plain" aria-label="Texto para copiar" readonly></textarea></dialog>
+<div id="notice" role="status" aria-live="polite" class="toast" hidden><span id="message"></span><button hidden id="undo">Deshacer</button></div>
+<script id="lab-core">
+'use strict';
+// Lista cerrada de ejemplos de Stripe para su entorno de pruebas.
+const brands={visa:['Visa','4242424242424242'],mc:['Mastercard','5555555555554444'],amex:['American Express','378282246310005'],discover:['Discover','6011111111111117']};
+const cases=[
+ ['Pago aprobado','ok',''],
+ ['Autenticación 3D Secure','auth','4000000000003220'],
+ ['Fondos insuficientes','bad','4000000000009995'],
+ ['Pago rechazado','bad','4000000000000002'],
+ ['Tarjeta caducada','bad','4000000000000069'],
+ ['CVC incorrecto','bad','4000000000000127'],
+ ['Error de procesamiento','bad','4000000000000119']
+];
+
+let idx=0;
+const pick=a=>a[Math.floor(Math.random()*a.length)], pad=x=>String(x).padStart(2,'0');
+const first=['Alba','Daniel','Luna','Hugo','Lucía','Leo','Celia','Bruno','Irene','Mateo','Rocío','Julia','Paula','Alex','Mario','Nora','Vega','Jaime','Vera','Elena','Nico','Saúl'];
+const last=['Soler','Bosque','Ríos','Soto','Ruiz','Lago','Torres','Prado','Luna','Vidal','Cano','Roca','Sierra','Costa','Vega','Gil','Navas','Del Río','Cruz','León','Mora','Ros'];
+function generate(b,s,prev={}){
+ if(!Object.hasOwn(brands,b) || !Number.isInteger(s) || !cases[s] || (s!==0 && b!=='visa')){
+  throw new RangeError('Combinación de marca y escenario no admitida');
+ }
+ const [label,defaultNum]=brands[b], number=cases[s][2]||defaultNum;
+ let holder,cvc,expiry;
+ do{holder=pick(first)+' '+pick(last)}while(holder===prev.holder);
+ do{cvc=String(Math.floor(Math.random()*(b==='amex'?10000:1000))).padStart(b==='amex'?4:3,'0')}while(cvc===prev.cvc);
+ do{expiry=pad(1+Math.floor(Math.random()*12))+'/'+pad((new Date().getFullYear()+1+Math.floor(Math.random()*5))%100)}while(expiry===prev.expiry);
+ return {id:++idx,b,s,label,number,holder,expiry,cvc}
+}
+const groups=r=>r.b==='amex'?[r.number.slice(0,4),r.number.slice(4,10),r.number.slice(10)]:r.number.match(/.{1,4}/g);
+const rowText=r=>[r.number,r.expiry,r.cvc,r.holder].join(' | ');
+
+function makeBatch(brand,scenario,n,previous){
+ if(!Number.isInteger(n) || n<1 || n>50)throw new RangeError('Cantidad entre 1 y 50');
+ const result=[];
+ for(let i=0;i<n;i++)result.push(generate(brand,scenario,result.at(-1)||previous));
+ return result;
+}
+function serialize(rows,format){
+ if(!['csv','json'].includes(format)||!rows.length)throw new RangeError('Revisa la lista y el formato');
+ const data=rows.map(r=>({modo:'prueba',marca:r.label,numero:r.number,titular:r.holder,caducidad:r.expiry,cvc:r.cvc,escenario:cases[r.s][0]}));
+ const csv=format==='csv',safe=x=>'"'+x.replaceAll('"','""')+'"';
+ const content=csv?'\uFEFF'+[Object.keys(data[0]).join(';'),...data.map(obj=>Object.values(obj).map(safe).join(';'))].join('\r\n'):JSON.stringify(data,null,2);
+ return content;
+}
+</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const paths={
+ help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 5 2.2Q12 12 12 14 M12 17h.01',
+ moon:'M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z',sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5M19 19l-1.5-1.5M5 19l1.5-1.5M19 5l-1.5 1.5',
+ shield:'M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5L12 2ZM8.5 11.5l2.5 2.4 4.7-5',
+ tune:'M3 6h4m4 0h10M3 12h11m4 0h3M3 18h3m4 0h11 M11 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M18 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0 M10 18a2 2 0 1 1-4 0 2 2 0 0 1 4 0',
+ down:'m6 9 6 6 6-6',plus:'M5 12h14M12 5v14',minus:'M5 12h14',
+ spark:'M10 3c1.4 6.4 2.6 7.6 9 9-6.4 1.4-7.6 2.6-9 9-1.4-6.4-2.6-7.6-9-9 6.4-1.4 7.6-2.6 9-9ZM19 2v6m-3-3h6M19 17v4m-2-2h4',
+ copy:'M10 8h9q2 0 2 2v9q0 2-2 2h-9q-2 0-2-2v-9q0-2 2-2ZM15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2',
+ layers:'M2 7l10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5',
+ download:'M12 3v12m-5-5 5 5 5-5M3 16v3q0 2 2 2h14q2 0 2-2v-3',
+ trash:'M3 6h18M9 6V3h6v3M5 6l1 14q0 1 2 1h8q2 0 2-1l1-14m-9 4v7m4-7v7',
+ table:'M3 4H21V20H3ZM3 10H21M3 15H21M10 10V20',code:'M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18',
+ card:'M2 5h20v14H2ZM2 10h20M6 15h3',lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3M12 15v2',
+ close:'M6 6l12 12M6 18 18 6',ok:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7.7 12l3 3 5.7-6',
+ bad:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM12 7v6m0 4h.01'};
+const icon=k=>'<svg class="i" aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+document.querySelectorAll('[data-i]').forEach(e=>e.outerHTML=icon(e.dataset.i));
+function logo(b,onCard=false){
+ const white=onCard?'white':'#132680';
+ const svg=(vb,s)=>'<svg viewBox="0 0 '+vb+'" aria-hidden="true">'+s+'</svg>';
+ if(b==='visa')return svg('115 38','<g fill="'+white+'"><path d="M1 3h16q2 0 3 3l3 16 8-19h10L27 35H17L11 10Q10 6 1 4ZM45 3h9l-7 32h-9ZM78 4l-1.6 7Q67 7 64 11q-1 2 6 5 8 4 5 12-4 11-24 6l2-7q11 4 13 0 1-2-5-5-10-4-5-13Q62 0 78 4ZM76 35 89 6q1-3 5-3h8l7 32h-9l-1-5H88l-2 5ZM91 23h7l-2-12Z" fill-rule="evenodd"/></g>');
+ if(b==='mc')return svg('67 44','<circle cx="22" cy="22" r="21" fill="#ec1126"/><circle cx="45" cy="22" r="21" fill="#ffab09"/><path d="M33.5 4.4a21 21 0 0 1 0 35.2 21 21 0 0 1 0-35.2" fill="#ff6410"/>');
+ if(b==='amex')return svg('68 44','<rect width="68" height="44" rx="5" fill="#1477ce"/><text x="34" y="29" text-anchor="middle" fill="white" font-size="21" letter-spacing="-1" font-family="Arial,sans-serif" font-weight="900">AMEX</text>');
+ return svg('119 30','<text x="59" y="22" text-anchor="middle" textLength="115" lengthAdjust="spacingAndGlyphs" font-family="Arial,sans-serif" fill="'+(onCard?'white':'#17191b')+'" font-size="21" font-weight="800">DISCOVER</text><circle cx="61" cy="15" r="8.6" fill="#ff8019"/>')
+}
+// Identificadores de prueba publicados por Stripe. Ningún número de tarjeta se genera por algoritmo.
+const themes=[
+ ['Violeta','#9161fe','#6033e4','#180b64','#b9acff'],
+ ['Azul','#29c5ec','#1858dd','#071a51','#5cffff'],
+ ['Grafito','#646b85','#333b52','#070b17','#e9edff'],
+ ['Coral','#ff9c6c','#e4446b','#6c1038','#ffd5a1']
+];
+$('flow').innerHTML=Array.from({length:74},(_,i)=>'<path d="M-70 '+(382-i*3.25)+' C 222 '+(30+i*5.1)+' 376 '+(668-i*.44)+' 631 '+(186+i*1.65)+' S 946 '+(219-i*3.2)+' 1000 3" opacity="'+(.44+.37*Math.sin(i/24))+'"/>').join('')+Array.from({length:38},(_,i)=>'<path d="M-20 '+(504-i*1.4)+' Q320 '+(370+i*6)+' 598 '+(459-i*.63)+' T900 '+(172+i*2.7)+'" opacity=".35"/>').join('');
+let brand='visa',active,rows=[],shown=8,timeout,previous=null;
+$('brands').innerHTML=Object.entries(brands).map(([id,[label]])=>'<button class="net" type="button" data-b="'+id+'" aria-label="'+label+'" title="'+label+'">'+logo(id)+'</button>').join('');
+$('colors').innerHTML=themes.map(([label,a,b],i)=>'<button class="swatch" aria-label="'+label+'" title="'+label+'" data-color="'+i+'" style="background:linear-gradient(130deg,'+a+','+b+');--ring:'+b+'"></button>').join('');
+$('scenario').innerHTML=cases.map(([text],i)=>'<option value="'+i+'">'+text+'</option>').join('');
+$('opts').innerHTML=[5,10,25,50].map(n=>'<button type="button" data-n="'+n+'" aria-label="Generar un lote de '+n+' tarjetas">'+n+'</button>').join('');
+function changeColor(i){
+ ['--a','--b','--d','--glow'].forEach((key,n)=>$('card').style.setProperty(key,themes[i][n+1]));
+ for(const el of $('colors').children)el.setAttribute('aria-pressed',String(+el.dataset.color===i))
+}
+function sync(){
+ for(const el of $('brands').children)el.setAttribute('aria-pressed',String(el.dataset.b===brand));
+ const n=+$('scenario').value,k=cases[n][1];
+ $('status').innerHTML=icon(k==='auth'?'shield':k);$('status').dataset.kind=k;
+ $('hint').hidden=n===0;$('hint').textContent=n===4?'Stripe simula la caducidad con una fecha futura.':'Este caso usa un número de prueba Visa.';
+}
+function quantity(q){
+ q=Math.min(50,Math.max(1,Math.trunc(Number(q)||1)));$('qty').value=q;
+ $('minus').disabled=q===1;$('plus').disabled=q===50;
+ $('createLabel').textContent=q===1?'Generar tarjeta':'Generar '+q+' tarjetas';
+ for(const el of $('opts').children)el.setAttribute('aria-pressed',String(+el.dataset.n===q));
+ return q
+}
+const animOK=()=>!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function display(r){
+ active=r;$('cardBrand').innerHTML=logo(r.b,true);
+ $('number').innerHTML=groups(r).map(n=>'<span>'+n+'</span>').join('');
+ $('number').setAttribute('aria-label','Copiar número '+groups(r).join(' '));
+ for(const k of ['holder','expiry','cvc'])$(k).textContent=r[k];
+ if(animOK()&&$('card').animate)$('card').animate([{transform:'translateY(3px) rotateY(-5deg)',opacity:.78},{transform:'translateY(0) rotateY(0)',opacity:1}],{duration:270,easing:'ease-out'})
+}
+function preview(){
+ sync();display(generate(brand,+$('scenario').value,active));render()
+}
+function render(){
+ $('count').textContent=rows.length;
+ $('clear').disabled=$('export').disabled=!rows.length;$('empty').hidden=!!rows.length;
+ $('table').hidden=!rows.length;$('more').hidden=shown>=rows.length;
+ $('rows').innerHTML=rows.slice(0,shown).map(r=>{
+  let [title,kind]=cases[r.s],desc=r.label+' de '+r.holder;
+  return '<tr data-id="'+r.id+'" class="'+(r===active?'sel':'')+'">'+
+  '<td><button class="show" data-action="view" aria-label="Ver '+desc+'" title="Ver en la tarjeta">'+logo(r.b)+groups(r).join(' ')+'</button></td>'+
+  '<td class="holder">'+r.holder+'</td><td>'+r.expiry+'</td><td>'+r.cvc+'</td><td><span class="tag" data-kind="'+kind+'">'+title+'</span></td>'+
+  '<td><button class="icon" data-action="copy" aria-label="Copiar '+desc+'" title="Copiar datos">'+icon('copy')+'</button><button class="icon" data-action="remove" aria-label="Eliminar '+desc+'" title="Eliminar tarjeta">'+icon('trash')+'</button></td></tr>'
+ }).join('')
+}
+function say(msg,old=null){
+ clearTimeout(timeout);previous=old;$('message').textContent=msg;$('notice').hidden=false;$('undo').hidden=!old;
+ timeout=setTimeout(()=>{$('notice').hidden=true;previous=null},old?7000:2300)
+}
+async function copy(txt,msg){
+ try{await navigator.clipboard.writeText(txt);say(msg)}
+ catch(e){
+  const area=document.createElement('textarea');area.value=txt;area.style='position:fixed;top:0;left:-200vw;';document.body.appendChild(area);area.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();
+  if(ok)say(msg);else{$('plain').value=txt;$('manual').showModal();$('plain').select()}
+ }
+}
+const labels={all:'Datos copiados',number:'Número copiado',expiry:'Fecha copiada',holder:'Titular copiado',cvc:'CVC copiado'};
+function remove(r){
+ const old={rows,active,shown};rows=r?rows.filter(v=>v!==r):[];
+ if(!rows.length||active===r){const next=rows[0]||generate(brand,+$('scenario').value,active);select(next,false)}
+ render();say(r?'Tarjeta eliminada':'Lista vaciada',old)
+}
+function select(r,move=true){
+ brand=r.b;$('scenario').value=r.s;sync();display(r);
+ if(move)document.querySelector('.preview').scrollIntoView({block:'nearest',behavior:animOK()?'smooth':'instant'})
+}
+function menu(show){$('menu').hidden=!show;$('export').setAttribute('aria-expanded',String(show))}
+async function download(format){
+ menu(false);if(!rows.length)return;
+ if(format==='copy')return copy(rows.map(rowText).join('\n'),'Lista copiada');
+ const csv=format==='csv',content=serialize(rows,format);
+ const url=URL.createObjectURL(new Blob([content],{type:csv?'text/csv;charset=utf-8':'application/json;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='tarjetas-prueba.'+format;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),20000);
+ say('Exportación '+format.toUpperCase()+' preparada')
+}
+$('settings').onsubmit=e=>{
+ e.preventDefault();const n=quantity($('qty').value);
+ const batch=makeBatch(brand,+$('scenario').value,n,active);
+ rows=batch.concat(rows);shown=8;display(rows[0]);render();
+ say(n===1?'Tarjeta generada':n+' tarjetas generadas')
+};
+$('qty').onchange=e=>quantity(e.target.value);
+$('qty').oninput=e=>{if(e.target.value)quantity(e.target.value)};
+$('plus').onclick=()=>quantity(+$('qty').value+1);$('minus').onclick=()=>quantity(+$('qty').value-1);
+$('scenario').onchange=()=>{if(+$('scenario').value)brand='visa';preview()};
+$('help').onclick=()=>$('guide').showModal();
+$('theme').onclick=()=>{
+ const light=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=light?'light':'dark';
+ $('theme').setAttribute('aria-label',light?'Usar modo oscuro':'Usar modo claro');$('theme').innerHTML=icon(light?'moon':'sun')
+};
+$('clear').onclick=()=>remove(null);
+$('undo').onclick=()=>{if(!previous)return;rows=previous.rows;shown=previous.shown;select(previous.active,false);render();say('Lista restaurada')};
+$('export').onclick=()=>menu($('menu').hidden);
+$('next').onclick=()=>{shown+=10;render()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('menu').hidden){menu(false);$('export').focus()}});
+document.addEventListener('click',e=>{
+ const target=e.target.closest('button'),tr=e.target.closest('tr[data-id]'),d=target?.dataset||{};
+ if(!e.target.closest('.actions')||target===$('clear'))menu(false);
+ if(d.close!==undefined)target.closest('dialog').close();
+ if(d.n)quantity(d.n);
+ if(d.color!==undefined)changeColor(+d.color);
+ if(d.b){brand=d.b;if(brand!=='visa')$('scenario').value=0;preview()}
+ if(d.copy)copy(d.copy==='all'?rowText(active):active[d.copy],labels[d.copy]);
+ if(d.format)download(d.format);
+ if(tr){
+  const r=rows.find(item=>item.id===+tr.dataset.id);
+  if(!r)return;
+  if(d.action==='remove')remove(r);
+  else if(d.action==='copy')copy(rowText(r),'Datos copiados');
+  else{select(r);render()}
+ }
+});
+changeColor(0);quantity(1);sync();const start=generate('visa',0);start.holder='Lucía Vega';rows=[start];display(start);render();
+</script></body></html>
