@@ -1,0 +1,35 @@
+name: Invoice lab with local Ollama
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/invoice-lab.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: examples/invoice_lab
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the four pinned modules and run the test suite
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -q -r requirements.txt
+          .venv/bin/python bootstrap.py
+          .venv/bin/python -m unittest -v
+      - name: Classify a pseudonymised synthetic ticket with Qwen
+        run: |
+          docker run --detach --rm --name invoice-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
+          trap 'docker stop invoice-ollama' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          docker exec invoice-ollama ollama pull qwen2.5:1.5b > /dev/null 2>&1 || { echo 'Model download failed'; exit 1; }
+          .venv/bin/python pipeline.py --ollama --require-ollama | tee result.txt
+          grep '^ambiguous .*ok.*tokens' result.txt >> "$GITHUB_STEP_SUMMARY"
