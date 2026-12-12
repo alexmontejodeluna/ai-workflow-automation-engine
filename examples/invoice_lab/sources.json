@@ -1,0 +1,48 @@
+[
+  {
+    "repo": "ai-workflow-automation-engine",
+    "commit": "87dd45cebf898bb61915512452c630ef736aff6a",
+    "module": "workflow_engine",
+    "files": {
+      "src/workflow_engine/__init__.py": "03f50a37e57650385630ddc437b5097e80428ec3",
+      "src/workflow_engine/erp_dispatcher.py": "567a37bbcacefb45b2303d632a99550d7f566842",
+      "src/workflow_engine/rules_gate.py": "28555a81e065bbc6f2f95b27482be006068d6311",
+      "src/workflow_engine/schemas.py": "904396513cc95d97e76eae2f452c6e237d69255f",
+      "LICENSE": "95abe75b5b1e93eb6f6f071fe845479b948e7859"
+    }
+  },
+  {
+    "repo": "hybrid-ml-llm-process-router",
+    "commit": "9427ef89412161952f240abf9dbb21fed07bec33",
+    "module": "ai_router",
+    "files": {
+      "src/ai_router/__init__.py": "b6afe3d0bdb5fd3c1e1feeb3b8b092bc178b6b40",
+      "src/ai_router/models.py": "949986429092c1b2fc562d391144d1dd777743a3",
+      "src/ai_router/dataset.py": "f90540170f64f5db9b943bd015a5451cdf4f6e45",
+      "LICENSE": "95abe75b5b1e93eb6f6f071fe845479b948e7859"
+    }
+  },
+  {
+    "repo": "enterprise-sql-rag-integration-api",
+    "commit": "898f1f382069248b40234d617899616ca434181e",
+    "module": "ent_ai_hub",
+    "files": {
+      "src/ent_ai_hub/__init__.py": "1fa1dc66c5cd1f8a74ecceb5df16dcb5e52e38f6",
+      "src/ent_ai_hub/erp_db.py": "a10b27d5d88acbcff52b53d745c8296f5cec648d",
+      "src/ent_ai_hub/sql_guard.py": "248b11890c39b74db2408858822b53d85f442c7b",
+      "src/ent_ai_hub/rag_engine.py": "9e805aaeebc444e8a132127b68f223a3980479b8",
+      "LICENSE": "95abe75b5b1e93eb6f6f071fe845479b948e7859"
+    }
+  },
+  {
+    "repo": "llm-dlp-eu-ai-act-gateway",
+    "commit": "392697f95f392f403bbb13c28f4cd6b8978ba99e",
+    "module": "llm_dlp_gateway",
+    "files": {
+      "src/llm_dlp_gateway/__init__.py": "1558c12083b61941beeca589bf416ed5802231e5",
+      "src/llm_dlp_gateway/detectors.py": "9807420c3bd85384c13286c1e0f81a90eef5607a",
+      "src/llm_dlp_gateway/policy.py": "c235632591c767768b54124d463f983df1972874",
+      "LICENSE": "95abe75b5b1e93eb6f6f071fe845479b948e7859"
+    }
+  }
+]
