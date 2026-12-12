@@ -6,6 +6,10 @@ Start with the temporary ERP failure. Select **Reenviar factura** to see two del
 
 **[What if the ERP commits but its reply never arrives?](examples/erp_recovery)** Four recovery strategies, 100 synthetic invoices each. Blind retries produced 20 extra postings. The legacy strategy avoided duplicates but left 10 invoices unresolved. [Inspect the measured results](examples/erp_recovery/results.json).
 
+**[TarjetaLab · Try the payment QA demo](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/ca894122986d02ddebb787b57ca47e7a71e0c265/examples/tarjetalab/index.html)** · [Source and manual test matrix](examples/tarjetalab) · [12 passing tests](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49008841913)
+
+Prepare synthetic checkout inputs for seven Stripe sandbox scenarios, including 3D Secure, insufficient funds and processing errors. The test suite checks 500 generated records and both export formats. This standalone companion runs in the browser without sending payment requests.
+
 ![Enterprise AI Workflow Automation Overview](assets/workflow_engine_overview.png)
 
 ## Why This Project Exists
