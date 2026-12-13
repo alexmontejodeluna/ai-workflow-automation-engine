@@ -1,0 +1,1077 @@
+{
+  "fit_pairs": [
+    33240,
+    1997
+  ],
+  "threshold": -4,
+  "validation": {
+    "correct": 784,
+    "wrong": 0,
+    "review": 216,
+    "wrong_absent": 0,
+    "review_known": 16
+  },
+  "validation_n": 1000,
+  "n": 2000,
+  "scenarios": {
+    "0": {
+      "0": {
+        "correct": 1938,
+        "wrong": 0,
+        "review": 62,
+        "wrong_absent": 0,
+        "review_known": 62
+      },
+      "2": {
+        "correct": 1879,
+        "wrong": 1,
+        "review": 120,
+        "wrong_absent": 0,
+        "review_known": 120
+      },
+      "4": {
+        "correct": 1799,
+        "wrong": 0,
+        "review": 201,
+        "wrong_absent": 0,
+        "review_known": 201
+      },
+      "6": {
+        "correct": 1645,
+        "wrong": 0,
+        "review": 355,
+        "wrong_absent": 0,
+        "review_known": 355
+      },
+      "8": {
+        "correct": 1469,
+        "wrong": 0,
+        "review": 531,
+        "wrong_absent": 0,
+        "review_known": 531
+      },
+      "10": {
+        "correct": 1217,
+        "wrong": 0,
+        "review": 783,
+        "wrong_absent": 0,
+        "review_known": 783
+      },
+      "12": {
+        "correct": 779,
+        "wrong": 0,
+        "review": 1221,
+        "wrong_absent": 0,
+        "review_known": 1221
+      },
+      "14": {
+        "correct": 530,
+        "wrong": 0,
+        "review": 1470,
+        "wrong_absent": 0,
+        "review_known": 1470
+      },
+      "16": {
+        "correct": 476,
+        "wrong": 0,
+        "review": 1524,
+        "wrong_absent": 0,
+        "review_known": 1524
+      },
+      "18": {
+        "correct": 195,
+        "wrong": 0,
+        "review": 1805,
+        "wrong_absent": 0,
+        "review_known": 1805
+      },
+      "20": {
+        "correct": 57,
+        "wrong": 0,
+        "review": 1943,
+        "wrong_absent": 0,
+        "review_known": 1943
+      },
+      "22": {
+        "correct": 48,
+        "wrong": 0,
+        "review": 1952,
+        "wrong_absent": 0,
+        "review_known": 1952
+      },
+      "24": {
+        "correct": 12,
+        "wrong": 0,
+        "review": 1988,
+        "wrong_absent": 0,
+        "review_known": 1988
+      },
+      "1000": {
+        "correct": 0,
+        "wrong": 0,
+        "review": 2000,
+        "wrong_absent": 0,
+        "review_known": 2000
+      },
+      "first": {
+        "correct": 1986,
+        "wrong": 10,
+        "review": 4,
+        "wrong_absent": 0,
+        "review_known": 4
+      },
+      "exact": {
+        "correct": 760,
+        "wrong": 0,
+        "review": 1240,
+        "wrong_absent": 0,
+        "review_known": 1240
+      },
+      "-4": {
+        "correct": 1959,
+        "wrong": 0,
+        "review": 41,
+        "wrong_absent": 0,
+        "review_known": 41
+      },
+      "-2": {
+        "correct": 1951,
+        "wrong": 0,
+        "review": 49,
+        "wrong_absent": 0,
+        "review_known": 49
+      }
+    },
+    "10": {
+      "0": {
+        "correct": 1732,
+        "wrong": 0,
+        "review": 268,
+        "wrong_absent": 0,
+        "review_known": 68
+      },
+      "2": {
+        "correct": 1686,
+        "wrong": 1,
+        "review": 313,
+        "wrong_absent": 0,
+        "review_known": 113
+      },
+      "4": {
+        "correct": 1616,
+        "wrong": 0,
+        "review": 384,
+        "wrong_absent": 0,
+        "review_known": 184
+      },
+      "6": {
+        "correct": 1477,
+        "wrong": 0,
+        "review": 523,
+        "wrong_absent": 0,
+        "review_known": 323
+      },
+      "8": {
+        "correct": 1316,
+        "wrong": 0,
+        "review": 684,
+        "wrong_absent": 0,
+        "review_known": 484
+      },
+      "10": {
+        "correct": 1086,
+        "wrong": 0,
+        "review": 914,
+        "wrong_absent": 0,
+        "review_known": 714
+      },
+      "12": {
+        "correct": 693,
+        "wrong": 0,
+        "review": 1307,
+        "wrong_absent": 0,
+        "review_known": 1107
+      },
+      "14": {
+        "correct": 472,
+        "wrong": 0,
+        "review": 1528,
+        "wrong_absent": 0,
+        "review_known": 1328
+      },
+      "16": {
+        "correct": 424,
+        "wrong": 0,
+        "review": 1576,
+        "wrong_absent": 0,
+        "review_known": 1376
+      },
+      "18": {
+        "correct": 172,
+        "wrong": 0,
+        "review": 1828,
+        "wrong_absent": 0,
+        "review_known": 1628
+      },
+      "20": {
+        "correct": 55,
+        "wrong": 0,
+        "review": 1945,
+        "wrong_absent": 0,
+        "review_known": 1745
+      },
+      "22": {
+        "correct": 46,
+        "wrong": 0,
+        "review": 1954,
+        "wrong_absent": 0,
+        "review_known": 1754
+      },
+      "24": {
+        "correct": 11,
+        "wrong": 0,
+        "review": 1989,
+        "wrong_absent": 0,
+        "review_known": 1789
+      },
+      "1000": {
+        "correct": 0,
+        "wrong": 0,
+        "review": 2000,
+        "wrong_absent": 0,
+        "review_known": 1800
+      },
+      "first": {
+        "correct": 1788,
+        "wrong": 205,
+        "review": 7,
+        "wrong_absent": 197,
+        "review_known": 4
+      },
+      "exact": {
+        "correct": 677,
+        "wrong": 0,
+        "review": 1323,
+        "wrong_absent": 0,
+        "review_known": 1123
+      },
+      "-4": {
+        "correct": 1736,
+        "wrong": 0,
+        "review": 264,
+        "wrong_absent": 0,
+        "review_known": 64
+      },
+      "-2": {
+        "correct": 1736,
+        "wrong": 0,
+        "review": 264,
+        "wrong_absent": 0,
+        "review_known": 64
+      }
+    },
+    "20": {
+      "0": {
+        "correct": 1535,
+        "wrong": 1,
+        "review": 464,
+        "wrong_absent": 1,
+        "review_known": 65
+      },
+      "2": {
+        "correct": 1499,
+        "wrong": 2,
+        "review": 499,
+        "wrong_absent": 1,
+        "review_known": 100
+      },
+      "4": {
+        "correct": 1438,
+        "wrong": 0,
+        "review": 562,
+        "wrong_absent": 0,
+        "review_known": 162
+      },
+      "6": {
+        "correct": 1315,
+        "wrong": 0,
+        "review": 685,
+        "wrong_absent": 0,
+        "review_known": 285
+      },
+      "8": {
+        "correct": 1176,
+        "wrong": 0,
+        "review": 824,
+        "wrong_absent": 0,
+        "review_known": 424
+      },
+      "10": {
+        "correct": 963,
+        "wrong": 0,
+        "review": 1037,
+        "wrong_absent": 0,
+        "review_known": 637
+      },
+      "12": {
+        "correct": 612,
+        "wrong": 0,
+        "review": 1388,
+        "wrong_absent": 0,
+        "review_known": 988
+      },
+      "14": {
+        "correct": 412,
+        "wrong": 0,
+        "review": 1588,
+        "wrong_absent": 0,
+        "review_known": 1188
+      },
+      "16": {
+        "correct": 369,
+        "wrong": 0,
+        "review": 1631,
+        "wrong_absent": 0,
+        "review_known": 1231
+      },
+      "18": {
+        "correct": 145,
+        "wrong": 0,
+        "review": 1855,
+        "wrong_absent": 0,
+        "review_known": 1455
+      },
+      "20": {
+        "correct": 48,
+        "wrong": 0,
+        "review": 1952,
+        "wrong_absent": 0,
+        "review_known": 1552
+      },
+      "22": {
+        "correct": 40,
+        "wrong": 0,
+        "review": 1960,
+        "wrong_absent": 0,
+        "review_known": 1560
+      },
+      "24": {
+        "correct": 10,
+        "wrong": 0,
+        "review": 1990,
+        "wrong_absent": 0,
+        "review_known": 1590
+      },
+      "1000": {
+        "correct": 0,
+        "wrong": 0,
+        "review": 2000,
+        "wrong_absent": 0,
+        "review_known": 1600
+      },
+      "first": {
+        "correct": 1590,
+        "wrong": 399,
+        "review": 11,
+        "wrong_absent": 393,
+        "review_known": 4
+      },
+      "exact": {
+        "correct": 604,
+        "wrong": 0,
+        "review": 1396,
+        "wrong_absent": 0,
+        "review_known": 996
+      },
+      "-4": {
+        "correct": 1520,
+        "wrong": 1,
+        "review": 479,
+        "wrong_absent": 1,
+        "review_known": 80
+      },
+      "-2": {
+        "correct": 1531,
+        "wrong": 1,
+        "review": 468,
+        "wrong_absent": 1,
+        "review_known": 69
+      }
+    },
+    "40": {
+      "0": {
+        "correct": 1129,
+        "wrong": 1,
+        "review": 870,
+        "wrong_absent": 1,
+        "review_known": 71
+      },
+      "2": {
+        "correct": 1118,
+        "wrong": 3,
+        "review": 879,
+        "wrong_absent": 3,
+        "review_known": 82
+      },
+      "4": {
+        "correct": 1070,
+        "wrong": 1,
+        "review": 929,
+        "wrong_absent": 1,
+        "review_known": 130
+      },
+      "6": {
+        "correct": 979,
+        "wrong": 0,
+        "review": 1021,
+        "wrong_absent": 0,
+        "review_known": 221
+      },
+      "8": {
+        "correct": 876,
+        "wrong": 0,
+        "review": 1124,
+        "wrong_absent": 0,
+        "review_known": 324
+      },
+      "10": {
+        "correct": 716,
+        "wrong": 0,
+        "review": 1284,
+        "wrong_absent": 0,
+        "review_known": 484
+      },
+      "12": {
+        "correct": 455,
+        "wrong": 0,
+        "review": 1545,
+        "wrong_absent": 0,
+        "review_known": 745
+      },
+      "14": {
+        "correct": 317,
+        "wrong": 0,
+        "review": 1683,
+        "wrong_absent": 0,
+        "review_known": 883
+      },
+      "16": {
+        "correct": 281,
+        "wrong": 0,
+        "review": 1719,
+        "wrong_absent": 0,
+        "review_known": 919
+      },
+      "18": {
+        "correct": 112,
+        "wrong": 0,
+        "review": 1888,
+        "wrong_absent": 0,
+        "review_known": 1088
+      },
+      "20": {
+        "correct": 38,
+        "wrong": 0,
+        "review": 1962,
+        "wrong_absent": 0,
+        "review_known": 1162
+      },
+      "22": {
+        "correct": 32,
+        "wrong": 0,
+        "review": 1968,
+        "wrong_absent": 0,
+        "review_known": 1168
+      },
+      "24": {
+        "correct": 7,
+        "wrong": 0,
+        "review": 1993,
+        "wrong_absent": 0,
+        "review_known": 1193
+      },
+      "1000": {
+        "correct": 0,
+        "wrong": 0,
+        "review": 2000,
+        "wrong_absent": 0,
+        "review_known": 1200
+      },
+      "first": {
+        "correct": 1192,
+        "wrong": 779,
+        "review": 29,
+        "wrong_absent": 775,
+        "review_known": 4
+      },
+      "exact": {
+        "correct": 439,
+        "wrong": 0,
+        "review": 1561,
+        "wrong_absent": 0,
+        "review_known": 761
+      },
+      "-4": {
+        "correct": 1099,
+        "wrong": 1,
+        "review": 900,
+        "wrong_absent": 1,
+        "review_known": 101
+      },
+      "-2": {
+        "correct": 1122,
+        "wrong": 1,
+        "review": 877,
+        "wrong_absent": 1,
+        "review_known": 78
+      }
+    }
+  },
+  "posthoc": {
+    "0": {
+      "frozen": {
+        "0": {
+          "correct": 1937,
+          "wrong": 0,
+          "review": 63,
+          "wrong_absent": 0,
+          "review_known": 63
+        },
+        "2": {
+          "correct": 1877,
+          "wrong": 0,
+          "review": 123,
+          "wrong_absent": 0,
+          "review_known": 123
+        },
+        "4": {
+          "correct": 1797,
+          "wrong": 0,
+          "review": 203,
+          "wrong_absent": 0,
+          "review_known": 203
+        },
+        "6": {
+          "correct": 1643,
+          "wrong": 0,
+          "review": 357,
+          "wrong_absent": 0,
+          "review_known": 357
+        },
+        "8": {
+          "correct": 1467,
+          "wrong": 0,
+          "review": 533,
+          "wrong_absent": 0,
+          "review_known": 533
+        },
+        "10": {
+          "correct": 1215,
+          "wrong": 0,
+          "review": 785,
+          "wrong_absent": 0,
+          "review_known": 785
+        },
+        "12": {
+          "correct": 777,
+          "wrong": 0,
+          "review": 1223,
+          "wrong_absent": 0,
+          "review_known": 1223
+        },
+        "14": {
+          "correct": 528,
+          "wrong": 0,
+          "review": 1472,
+          "wrong_absent": 0,
+          "review_known": 1472
+        },
+        "16": {
+          "correct": 474,
+          "wrong": 0,
+          "review": 1526,
+          "wrong_absent": 0,
+          "review_known": 1526
+        },
+        "18": {
+          "correct": 195,
+          "wrong": 0,
+          "review": 1805,
+          "wrong_absent": 0,
+          "review_known": 1805
+        },
+        "20": {
+          "correct": 57,
+          "wrong": 0,
+          "review": 1943,
+          "wrong_absent": 0,
+          "review_known": 1943
+        },
+        "22": {
+          "correct": 48,
+          "wrong": 0,
+          "review": 1952,
+          "wrong_absent": 0,
+          "review_known": 1952
+        },
+        "24": {
+          "correct": 12,
+          "wrong": 0,
+          "review": 1988,
+          "wrong_absent": 0,
+          "review_known": 1988
+        },
+        "1000": {
+          "correct": 0,
+          "wrong": 0,
+          "review": 2000,
+          "wrong_absent": 0,
+          "review_known": 2000
+        },
+        "-4": {
+          "correct": 1959,
+          "wrong": 0,
+          "review": 41,
+          "wrong_absent": 0,
+          "review_known": 41
+        },
+        "-2": {
+          "correct": 1951,
+          "wrong": 0,
+          "review": 49,
+          "wrong_absent": 0,
+          "review_known": 49
+        }
+      },
+      "change": {
+        "gained": 2,
+        "lost": 60,
+        "new_errors": 1,
+        "removed_errors": 0,
+        "trace": [
+          {
+            "accepted_score": 3.515,
+            "filtered_scores": [
+              1.062
+            ],
+            "has_match": true
+          }
+        ]
+      }
+    },
+    "10": {
+      "frozen": {
+        "0": {
+          "correct": 1714,
+          "wrong": 0,
+          "review": 286,
+          "wrong_absent": 0,
+          "review_known": 86
+        },
+        "2": {
+          "correct": 1661,
+          "wrong": 0,
+          "review": 339,
+          "wrong_absent": 0,
+          "review_known": 139
+        },
+        "4": {
+          "correct": 1593,
+          "wrong": 0,
+          "review": 407,
+          "wrong_absent": 0,
+          "review_known": 207
+        },
+        "6": {
+          "correct": 1458,
+          "wrong": 0,
+          "review": 542,
+          "wrong_absent": 0,
+          "review_known": 342
+        },
+        "8": {
+          "correct": 1299,
+          "wrong": 0,
+          "review": 701,
+          "wrong_absent": 0,
+          "review_known": 501
+        },
+        "10": {
+          "correct": 1071,
+          "wrong": 0,
+          "review": 929,
+          "wrong_absent": 0,
+          "review_known": 729
+        },
+        "12": {
+          "correct": 684,
+          "wrong": 0,
+          "review": 1316,
+          "wrong_absent": 0,
+          "review_known": 1116
+        },
+        "14": {
+          "correct": 464,
+          "wrong": 0,
+          "review": 1536,
+          "wrong_absent": 0,
+          "review_known": 1336
+        },
+        "16": {
+          "correct": 418,
+          "wrong": 0,
+          "review": 1582,
+          "wrong_absent": 0,
+          "review_known": 1382
+        },
+        "18": {
+          "correct": 170,
+          "wrong": 0,
+          "review": 1830,
+          "wrong_absent": 0,
+          "review_known": 1630
+        },
+        "20": {
+          "correct": 55,
+          "wrong": 0,
+          "review": 1945,
+          "wrong_absent": 0,
+          "review_known": 1745
+        },
+        "22": {
+          "correct": 46,
+          "wrong": 0,
+          "review": 1954,
+          "wrong_absent": 0,
+          "review_known": 1754
+        },
+        "24": {
+          "correct": 11,
+          "wrong": 0,
+          "review": 1989,
+          "wrong_absent": 0,
+          "review_known": 1789
+        },
+        "1000": {
+          "correct": 0,
+          "wrong": 0,
+          "review": 2000,
+          "wrong_absent": 0,
+          "review_known": 1800
+        },
+        "-4": {
+          "correct": 1736,
+          "wrong": 0,
+          "review": 264,
+          "wrong_absent": 0,
+          "review_known": 64
+        },
+        "-2": {
+          "correct": 1728,
+          "wrong": 0,
+          "review": 272,
+          "wrong_absent": 0,
+          "review_known": 72
+        }
+      },
+      "change": {
+        "gained": 10,
+        "lost": 55,
+        "new_errors": 1,
+        "removed_errors": 0,
+        "trace": [
+          {
+            "accepted_score": 3.515,
+            "filtered_scores": [
+              1.062
+            ],
+            "has_match": true
+          }
+        ]
+      }
+    },
+    "20": {
+      "frozen": {
+        "0": {
+          "correct": 1500,
+          "wrong": 1,
+          "review": 499,
+          "wrong_absent": 1,
+          "review_known": 100
+        },
+        "2": {
+          "correct": 1452,
+          "wrong": 0,
+          "review": 548,
+          "wrong_absent": 0,
+          "review_known": 148
+        },
+        "4": {
+          "correct": 1392,
+          "wrong": 0,
+          "review": 608,
+          "wrong_absent": 0,
+          "review_known": 208
+        },
+        "6": {
+          "correct": 1275,
+          "wrong": 0,
+          "review": 725,
+          "wrong_absent": 0,
+          "review_known": 325
+        },
+        "8": {
+          "correct": 1144,
+          "wrong": 0,
+          "review": 856,
+          "wrong_absent": 0,
+          "review_known": 456
+        },
+        "10": {
+          "correct": 939,
+          "wrong": 0,
+          "review": 1061,
+          "wrong_absent": 0,
+          "review_known": 661
+        },
+        "12": {
+          "correct": 598,
+          "wrong": 0,
+          "review": 1402,
+          "wrong_absent": 0,
+          "review_known": 1002
+        },
+        "14": {
+          "correct": 401,
+          "wrong": 0,
+          "review": 1599,
+          "wrong_absent": 0,
+          "review_known": 1199
+        },
+        "16": {
+          "correct": 359,
+          "wrong": 0,
+          "review": 1641,
+          "wrong_absent": 0,
+          "review_known": 1241
+        },
+        "18": {
+          "correct": 141,
+          "wrong": 0,
+          "review": 1859,
+          "wrong_absent": 0,
+          "review_known": 1459
+        },
+        "20": {
+          "correct": 48,
+          "wrong": 0,
+          "review": 1952,
+          "wrong_absent": 0,
+          "review_known": 1552
+        },
+        "22": {
+          "correct": 40,
+          "wrong": 0,
+          "review": 1960,
+          "wrong_absent": 0,
+          "review_known": 1560
+        },
+        "24": {
+          "correct": 10,
+          "wrong": 0,
+          "review": 1990,
+          "wrong_absent": 0,
+          "review_known": 1590
+        },
+        "1000": {
+          "correct": 0,
+          "wrong": 0,
+          "review": 2000,
+          "wrong_absent": 0,
+          "review_known": 1600
+        },
+        "-4": {
+          "correct": 1520,
+          "wrong": 1,
+          "review": 479,
+          "wrong_absent": 1,
+          "review_known": 80
+        },
+        "-2": {
+          "correct": 1512,
+          "wrong": 1,
+          "review": 487,
+          "wrong_absent": 1,
+          "review_known": 88
+        }
+      },
+      "change": {
+        "gained": 16,
+        "lost": 51,
+        "new_errors": 2,
+        "removed_errors": 1,
+        "trace": [
+          {
+            "accepted_score": 3.515,
+            "filtered_scores": [
+              1.062
+            ],
+            "has_match": true
+          },
+          {
+            "accepted_score": 3.374,
+            "filtered_scores": [
+              0.492
+            ],
+            "has_match": false
+          }
+        ]
+      }
+    },
+    "40": {
+      "frozen": {
+        "0": {
+          "correct": 1079,
+          "wrong": 1,
+          "review": 920,
+          "wrong_absent": 1,
+          "review_known": 121
+        },
+        "2": {
+          "correct": 1048,
+          "wrong": 0,
+          "review": 952,
+          "wrong_absent": 0,
+          "review_known": 152
+        },
+        "4": {
+          "correct": 1000,
+          "wrong": 0,
+          "review": 1000,
+          "wrong_absent": 0,
+          "review_known": 200
+        },
+        "6": {
+          "correct": 917,
+          "wrong": 0,
+          "review": 1083,
+          "wrong_absent": 0,
+          "review_known": 283
+        },
+        "8": {
+          "correct": 824,
+          "wrong": 0,
+          "review": 1176,
+          "wrong_absent": 0,
+          "review_known": 376
+        },
+        "10": {
+          "correct": 676,
+          "wrong": 0,
+          "review": 1324,
+          "wrong_absent": 0,
+          "review_known": 524
+        },
+        "12": {
+          "correct": 428,
+          "wrong": 0,
+          "review": 1572,
+          "wrong_absent": 0,
+          "review_known": 772
+        },
+        "14": {
+          "correct": 298,
+          "wrong": 0,
+          "review": 1702,
+          "wrong_absent": 0,
+          "review_known": 902
+        },
+        "16": {
+          "correct": 266,
+          "wrong": 0,
+          "review": 1734,
+          "wrong_absent": 0,
+          "review_known": 934
+        },
+        "18": {
+          "correct": 108,
+          "wrong": 0,
+          "review": 1892,
+          "wrong_absent": 0,
+          "review_known": 1092
+        },
+        "20": {
+          "correct": 37,
+          "wrong": 0,
+          "review": 1963,
+          "wrong_absent": 0,
+          "review_known": 1163
+        },
+        "22": {
+          "correct": 31,
+          "wrong": 0,
+          "review": 1969,
+          "wrong_absent": 0,
+          "review_known": 1169
+        },
+        "24": {
+          "correct": 7,
+          "wrong": 0,
+          "review": 1993,
+          "wrong_absent": 0,
+          "review_known": 1193
+        },
+        "1000": {
+          "correct": 0,
+          "wrong": 0,
+          "review": 2000,
+          "wrong_absent": 0,
+          "review_known": 1200
+        },
+        "-4": {
+          "correct": 1099,
+          "wrong": 1,
+          "review": 900,
+          "wrong_absent": 1,
+          "review_known": 101
+        },
+        "-2": {
+          "correct": 1091,
+          "wrong": 1,
+          "review": 908,
+          "wrong_absent": 1,
+          "review_known": 109
+        }
+      },
+      "change": {
+        "gained": 27,
+        "lost": 36,
+        "new_errors": 3,
+        "removed_errors": 1,
+        "trace": [
+          {
+            "accepted_score": 5.173,
+            "filtered_scores": [
+              0.854
+            ],
+            "has_match": false
+          },
+          {
+            "accepted_score": 3.374,
+            "filtered_scores": [
+              0.492
+            ],
+            "has_match": false
+          },
+          {
+            "accepted_score": 3.515,
+            "filtered_scores": [
+              1.062
+            ],
+            "has_match": false
+          }
+        ]
+      }
+    }
+  }
+}

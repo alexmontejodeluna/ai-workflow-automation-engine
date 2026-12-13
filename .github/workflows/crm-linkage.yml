@@ -27,4 +27,6 @@ jobs:
         run: |
           python -m pip download --only-binary=:all: --require-hashes --no-deps -r data.txt
       - name: Train and evaluate the frozen policies
-        run: python evaluate.py recordlinkage-0.16-py3-none-any.whl
+        run: python evaluate.py recordlinkage-0.16-py3-none-any.whl --verify results.json
+      - name: Check the dashboard against the measured counts
+        run: node check.cjs

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM × ERP · ¿Es el mismo cliente?</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#f4f5fb;--fg:#151d3e;--muted:#505b79;--rule:#d8def0;--blue:#4244a7;--good:#006950;--bad:#a42d28;--gold:#ffce85}
+body{margin:0;color:var(--fg);background:var(--bg);font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1070px;margin:auto;padding:18px 24px}
+header{background:var(--fg);color:white}
+header>div{display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:12px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+header a{color:white}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(31px,5vw,51px);line-height:1.08;letter-spacing:-.04em;margin:8px 0 12px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-.02em}h3{font-size:17px}
+p{color:var(--muted);max-width:78ch}
+.k{font-size:12px;letter-spacing:.1em;color:var(--blue);font-weight:760;text-transform:uppercase}
+.top{margin:12px 0 21px}
+.panel{padding:22px;background:white;border-radius:17px;border:1px solid var(--rule)}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.seg{display:flex;gap:6px;padding:4px;background:#eef0fc;border-radius:12px;margin:10px 0}
+button,input{cursor:pointer;min-height:42px}
+button{color:var(--fg);background:#fff;border:1px solid var(--rule);padding:8px 12px;border-radius:9px;font:inherit;font-weight:650;font-size:15px}
+button:hover{border-color:var(--blue)}
+.seg button{flex:1;background:transparent;border:1px solid transparent;padding:8px 4px}
+.seg button[aria-pressed=true],button[aria-pressed=true]{color:white;background:var(--blue)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ca7200;outline-offset:3px}
+input{width:100%;margin:12px 0 6px;accent-color:var(--blue)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+output{color:var(--blue);font-size:18px;font-weight:750}
+.small{font-size:14px;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.note{padding:15px 19px;background:#e6e9ff;border-radius:12px;margin-top:16px;font-size:15px}
+.note strong{color:var(--blue)}
+.result{margin:18px 0}
+table{width:100%;text-align:right;font-size:16px;border-collapse:collapse;margin:15px 0 10px}
+th,td{padding:12px 10px;border-bottom:1px solid var(--rule)}
+th{text-align:left;font-weight:630}thead th{text-align:right;font-size:13px;color:var(--muted)}
+th:first-child{text-align:left}
+tbody tr:last-child>*{border-bottom:0}
+tbody td{font-weight:650}
+tbody td:nth-child(3){color:var(--bad)}
+tbody td:nth-child(2){color:var(--good)}
+tbody tr.sel{background:#edf0ff}
+.badge{font-size:12px;background:#414497;color:white;border-radius:6px;padding:2px 6px;display:inline-block}
+.callout{background:var(--fg);border:0;color:white;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center;margin-bottom:16px}
+.callout p{color:#e2e7ff;font-size:15px}
+.callout h2{color:var(--gold);margin:7px 0 10px}
+.illus{background:#27345e;border-radius:12px;padding:12px 16px}
+.illus div{padding:10px 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px}
+.illus div+div{border-top:1px solid #56608a}
+.illus b{color:var(--gold)}
+.illus small{display:block;color:#cad3ff}
+summary{cursor:pointer;font-weight:700}details p{font-size:15px;margin-top:10px}
+footer{padding:20px 2px;font-size:14px;color:var(--muted)}
+@media(max-width:720px){.controls,.callout{grid-template-columns:1fr;gap:16px}main,header>div{padding:13px}.panel{padding:15px}.top{margin:10px 0 16px}.controls h3{font-size:16px}table{font-size:14px}th,td{padding:10px 4px}thead th{font-size:12px}th:first-child{width:38%}.badge{display:none}.note{font-size:14px;padding:12px}.presets button{font-size:13px}header>div{font-size:13px}}
+@media(max-width:410px){.result{padding:12px 8px}table{font-size:13px}th,td{padding:10px 2px}thead th{font-size:11px}}
+</style>
+<header><div><strong>CRM × ERP &nbsp; / &nbsp; Datos sintéticos</strong><a href="https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/crm_linkage">Código en GitHub ↗</a></div></header>
+<main>
+<section class="top">
+<div class="k">Vinculación de registros · FEBRL 4</div>
+<h1>¿Es el mismo cliente?</h1>
+<p>El CRM envía 2.000 fichas. ¿Cuántas enlazarías al ERP sin revisión? Cambia cuántos clientes faltan y qué puntuación mínima exige el modelo. Cada combinación muestra resultados medidos en Python.</p>
+</section>
+<section class="panel">
+<div class="controls">
+<div>
+<h3 id="rate-label">Clientes que faltan en el ERP</h3>
+<div role="group" aria-labelledby="rate-label" class="seg" id="rates">
+<button data-p="0">0 %</button><button data-p="10">10 %</button><button data-p="20" aria-pressed="true">20 %</button><button data-p="40">40 %</button>
+</div>
+<p class="small" id="context"></p>
+</div>
+<div>
+<div class="row"><label for="cut"><strong>Puntuación mínima</strong></label><output id="score" for="cut"></output></div>
+<input type="range" min="-4" max="24" step="2" value="-4" id="cut">
+<p class="small">Los puntos suman indicios a favor y en contra de un enlace. Una puntuación de 2 no significa un 2 %.</p>
+</div></div>
+<div class="presets" role="group" aria-label="Comparar umbrales">
+<button data-k="-4">Umbral de validación</button><button data-k="0">Probar 0 puntos</button><button data-k="2">Probar 2 puntos</button>
+</div>
+</section>
+<section class="panel result" aria-live="polite">
+<h2 id="heading">Resultado por estrategia</h2>
+<table aria-labelledby="heading"><thead><tr><th>Cómo elegir</th><th>Correctos</th><th>Falsos</th><th>A revisar</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<p class="small" id="breakdown"></p>
+<div class="note" id="note"></div>
+</section>
+<section class="panel callout">
+<div><div class="k" style="color:#c4c9ff">Caso observado · 20 % de altas</div>
+<h2>El filtro que liberó un error</h2>
+<p>Dos fichas del CRM propusieron el mismo destino. Con el umbral en 0, ambas pasaron a revisión. Al subirlo a 2, una desapareció de la comparación. La que quedó apuntaba al cliente equivocado. Este es uno de los dos errores nuevos.</p></div>
+<div class="illus" id="example"></div>
+</section>
+<details class="panel"><summary>Cómo se hizo la prueba y qué límites tiene</summary>
+<p>Las 5.000 parejas sintéticas de FEBRL se separaron por cliente. Se aprendieron pesos con 2.000 parejas y se escogió el umbral con otras 1.000. Las 2.000 restantes se reservaron para esta evaluación. Se ocultaron registros solo en el lado del ERP.</p>
+<p>El primer método elige el candidato mejor puntuado si hay alguno. El segundo exige coincidencia única de nombre, apellido y código postal y descarta destinos disputados. El modelo suma razones de verosimilitud en escala logarítmica para esos tres campos, dirección y localidad. Se exige al menos un campo idéntico no vacío para generar candidatos y una ventaja de tres puntos para aceptar al primero con el filtro.</p>
+<p>El filtro original comprueba si dos fichas reclaman un mismo destino después de aplicar el umbral. La variante exploratoria conserva las colisiones observadas al umbral inicial de −4. Al endurecer el corte solo puede quitar propuestas. La comparación de umbrales se hizo tras ver la prueba y requiere otra muestra para decidir un cambio en producción.</p>
+<p>Los ejemplos muestran decisiones por lote. Una ficha pendiente de revisión puede ser un alta legítima. Las fichas no se fusionan y no se estiman ahorros. Esta página contiene solo datos agregados y puntuaciones de ejemplo. Funciona sin API.</p>
+<p><a href="https://recordlinkage.readthedocs.io/en/latest/ref-datasets.html">Datos de FEBRL</a> · <a href="https://github.com/alexmontejodeluna/ai-workflow-automation-engine/blob/main/examples/crm_linkage/results.json">Resultados en JSON</a></p>
+</details><footer>Alejandro Montejo de Luna · Ingeniería de IA aplicada a procesos de empresa</footer>
+</main>
+<script id="results" type="application/json">{"fit_pairs":[33240,1997],"threshold":-4,"validation":{"correct":784,"wrong":0,"review":216,"wrong_absent":0,"review_known":16},"validation_n":1000,"n":2000,"scenarios":{"0":{"0":{"correct":1938,"wrong":0,"review":62,"wrong_absent":0,"review_known":62},"2":{"correct":1879,"wrong":1,"review":120,"wrong_absent":0,"review_known":120},"4":{"correct":1799,"wrong":0,"review":201,"wrong_absent":0,"review_known":201},"6":{"correct":1645,"wrong":0,"review":355,"wrong_absent":0,"review_known":355},"8":{"correct":1469,"wrong":0,"review":531,"wrong_absent":0,"review_known":531},"10":{"correct":1217,"wrong":0,"review":783,"wrong_absent":0,"review_known":783},"12":{"correct":779,"wrong":0,"review":1221,"wrong_absent":0,"review_known":1221},"14":{"correct":530,"wrong":0,"review":1470,"wrong_absent":0,"review_known":1470},"16":{"correct":476,"wrong":0,"review":1524,"wrong_absent":0,"review_known":1524},"18":{"correct":195,"wrong":0,"review":1805,"wrong_absent":0,"review_known":1805},"20":{"correct":57,"wrong":0,"review":1943,"wrong_absent":0,"review_known":1943},"22":{"correct":48,"wrong":0,"review":1952,"wrong_absent":0,"review_known":1952},"24":{"correct":12,"wrong":0,"review":1988,"wrong_absent":0,"review_known":1988},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":2000},"first":{"correct":1986,"wrong":10,"review":4,"wrong_absent":0,"review_known":4},"exact":{"correct":760,"wrong":0,"review":1240,"wrong_absent":0,"review_known":1240},"-4":{"correct":1959,"wrong":0,"review":41,"wrong_absent":0,"review_known":41},"-2":{"correct":1951,"wrong":0,"review":49,"wrong_absent":0,"review_known":49}},"10":{"0":{"correct":1732,"wrong":0,"review":268,"wrong_absent":0,"review_known":68},"2":{"correct":1686,"wrong":1,"review":313,"wrong_absent":0,"review_known":113},"4":{"correct":1616,"wrong":0,"review":384,"wrong_absent":0,"review_known":184},"6":{"correct":1477,"wrong":0,"review":523,"wrong_absent":0,"review_known":323},"8":{"correct":1316,"wrong":0,"review":684,"wrong_absent":0,"review_known":484},"10":{"correct":1086,"wrong":0,"review":914,"wrong_absent":0,"review_known":714},"12":{"correct":693,"wrong":0,"review":1307,"wrong_absent":0,"review_known":1107},"14":{"correct":472,"wrong":0,"review":1528,"wrong_absent":0,"review_known":1328},"16":{"correct":424,"wrong":0,"review":1576,"wrong_absent":0,"review_known":1376},"18":{"correct":172,"wrong":0,"review":1828,"wrong_absent":0,"review_known":1628},"20":{"correct":55,"wrong":0,"review":1945,"wrong_absent":0,"review_known":1745},"22":{"correct":46,"wrong":0,"review":1954,"wrong_absent":0,"review_known":1754},"24":{"correct":11,"wrong":0,"review":1989,"wrong_absent":0,"review_known":1789},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":1800},"first":{"correct":1788,"wrong":205,"review":7,"wrong_absent":197,"review_known":4},"exact":{"correct":677,"wrong":0,"review":1323,"wrong_absent":0,"review_known":1123},"-4":{"correct":1736,"wrong":0,"review":264,"wrong_absent":0,"review_known":64},"-2":{"correct":1736,"wrong":0,"review":264,"wrong_absent":0,"review_known":64}},"20":{"0":{"correct":1535,"wrong":1,"review":464,"wrong_absent":1,"review_known":65},"2":{"correct":1499,"wrong":2,"review":499,"wrong_absent":1,"review_known":100},"4":{"correct":1438,"wrong":0,"review":562,"wrong_absent":0,"review_known":162},"6":{"correct":1315,"wrong":0,"review":685,"wrong_absent":0,"review_known":285},"8":{"correct":1176,"wrong":0,"review":824,"wrong_absent":0,"review_known":424},"10":{"correct":963,"wrong":0,"review":1037,"wrong_absent":0,"review_known":637},"12":{"correct":612,"wrong":0,"review":1388,"wrong_absent":0,"review_known":988},"14":{"correct":412,"wrong":0,"review":1588,"wrong_absent":0,"review_known":1188},"16":{"correct":369,"wrong":0,"review":1631,"wrong_absent":0,"review_known":1231},"18":{"correct":145,"wrong":0,"review":1855,"wrong_absent":0,"review_known":1455},"20":{"correct":48,"wrong":0,"review":1952,"wrong_absent":0,"review_known":1552},"22":{"correct":40,"wrong":0,"review":1960,"wrong_absent":0,"review_known":1560},"24":{"correct":10,"wrong":0,"review":1990,"wrong_absent":0,"review_known":1590},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":1600},"first":{"correct":1590,"wrong":399,"review":11,"wrong_absent":393,"review_known":4},"exact":{"correct":604,"wrong":0,"review":1396,"wrong_absent":0,"review_known":996},"-4":{"correct":1520,"wrong":1,"review":479,"wrong_absent":1,"review_known":80},"-2":{"correct":1531,"wrong":1,"review":468,"wrong_absent":1,"review_known":69}},"40":{"0":{"correct":1129,"wrong":1,"review":870,"wrong_absent":1,"review_known":71},"2":{"correct":1118,"wrong":3,"review":879,"wrong_absent":3,"review_known":82},"4":{"correct":1070,"wrong":1,"review":929,"wrong_absent":1,"review_known":130},"6":{"correct":979,"wrong":0,"review":1021,"wrong_absent":0,"review_known":221},"8":{"correct":876,"wrong":0,"review":1124,"wrong_absent":0,"review_known":324},"10":{"correct":716,"wrong":0,"review":1284,"wrong_absent":0,"review_known":484},"12":{"correct":455,"wrong":0,"review":1545,"wrong_absent":0,"review_known":745},"14":{"correct":317,"wrong":0,"review":1683,"wrong_absent":0,"review_known":883},"16":{"correct":281,"wrong":0,"review":1719,"wrong_absent":0,"review_known":919},"18":{"correct":112,"wrong":0,"review":1888,"wrong_absent":0,"review_known":1088},"20":{"correct":38,"wrong":0,"review":1962,"wrong_absent":0,"review_known":1162},"22":{"correct":32,"wrong":0,"review":1968,"wrong_absent":0,"review_known":1168},"24":{"correct":7,"wrong":0,"review":1993,"wrong_absent":0,"review_known":1193},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":1200},"first":{"correct":1192,"wrong":779,"review":29,"wrong_absent":775,"review_known":4},"exact":{"correct":439,"wrong":0,"review":1561,"wrong_absent":0,"review_known":761},"-4":{"correct":1099,"wrong":1,"review":900,"wrong_absent":1,"review_known":101},"-2":{"correct":1122,"wrong":1,"review":877,"wrong_absent":1,"review_known":78}}},"posthoc":{"0":{"frozen":{"0":{"correct":1937,"wrong":0,"review":63,"wrong_absent":0,"review_known":63},"2":{"correct":1877,"wrong":0,"review":123,"wrong_absent":0,"review_known":123},"4":{"correct":1797,"wrong":0,"review":203,"wrong_absent":0,"review_known":203},"6":{"correct":1643,"wrong":0,"review":357,"wrong_absent":0,"review_known":357},"8":{"correct":1467,"wrong":0,"review":533,"wrong_absent":0,"review_known":533},"10":{"correct":1215,"wrong":0,"review":785,"wrong_absent":0,"review_known":785},"12":{"correct":777,"wrong":0,"review":1223,"wrong_absent":0,"review_known":1223},"14":{"correct":528,"wrong":0,"review":1472,"wrong_absent":0,"review_known":1472},"16":{"correct":474,"wrong":0,"review":1526,"wrong_absent":0,"review_known":1526},"18":{"correct":195,"wrong":0,"review":1805,"wrong_absent":0,"review_known":1805},"20":{"correct":57,"wrong":0,"review":1943,"wrong_absent":0,"review_known":1943},"22":{"correct":48,"wrong":0,"review":1952,"wrong_absent":0,"review_known":1952},"24":{"correct":12,"wrong":0,"review":1988,"wrong_absent":0,"review_known":1988},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":2000},"-4":{"correct":1959,"wrong":0,"review":41,"wrong_absent":0,"review_known":41},"-2":{"correct":1951,"wrong":0,"review":49,"wrong_absent":0,"review_known":49}},"change":{"gained":2,"lost":60,"new_errors":1,"removed_errors":0,"trace":[{"accepted_score":3.515,"filtered_scores":[1.062],"has_match":true}]}},"10":{"frozen":{"0":{"correct":1714,"wrong":0,"review":286,"wrong_absent":0,"review_known":86},"2":{"correct":1661,"wrong":0,"review":339,"wrong_absent":0,"review_known":139},"4":{"correct":1593,"wrong":0,"review":407,"wrong_absent":0,"review_known":207},"6":{"correct":1458,"wrong":0,"review":542,"wrong_absent":0,"review_known":342},"8":{"correct":1299,"wrong":0,"review":701,"wrong_absent":0,"review_known":501},"10":{"correct":1071,"wrong":0,"review":929,"wrong_absent":0,"review_known":729},"12":{"correct":684,"wrong":0,"review":1316,"wrong_absent":0,"review_known":1116},"14":{"correct":464,"wrong":0,"review":1536,"wrong_absent":0,"review_known":1336},"16":{"correct":418,"wrong":0,"review":1582,"wrong_absent":0,"review_known":1382},"18":{"correct":170,"wrong":0,"review":1830,"wrong_absent":0,"review_known":1630},"20":{"correct":55,"wrong":0,"review":1945,"wrong_absent":0,"review_known":1745},"22":{"correct":46,"wrong":0,"review":1954,"wrong_absent":0,"review_known":1754},"24":{"correct":11,"wrong":0,"review":1989,"wrong_absent":0,"review_known":1789},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":1800},"-4":{"correct":1736,"wrong":0,"review":264,"wrong_absent":0,"review_known":64},"-2":{"correct":1728,"wrong":0,"review":272,"wrong_absent":0,"review_known":72}},"change":{"gained":10,"lost":55,"new_errors":1,"removed_errors":0,"trace":[{"accepted_score":3.515,"filtered_scores":[1.062],"has_match":true}]}},"20":{"frozen":{"0":{"correct":1500,"wrong":1,"review":499,"wrong_absent":1,"review_known":100},"2":{"correct":1452,"wrong":0,"review":548,"wrong_absent":0,"review_known":148},"4":{"correct":1392,"wrong":0,"review":608,"wrong_absent":0,"review_known":208},"6":{"correct":1275,"wrong":0,"review":725,"wrong_absent":0,"review_known":325},"8":{"correct":1144,"wrong":0,"review":856,"wrong_absent":0,"review_known":456},"10":{"correct":939,"wrong":0,"review":1061,"wrong_absent":0,"review_known":661},"12":{"correct":598,"wrong":0,"review":1402,"wrong_absent":0,"review_known":1002},"14":{"correct":401,"wrong":0,"review":1599,"wrong_absent":0,"review_known":1199},"16":{"correct":359,"wrong":0,"review":1641,"wrong_absent":0,"review_known":1241},"18":{"correct":141,"wrong":0,"review":1859,"wrong_absent":0,"review_known":1459},"20":{"correct":48,"wrong":0,"review":1952,"wrong_absent":0,"review_known":1552},"22":{"correct":40,"wrong":0,"review":1960,"wrong_absent":0,"review_known":1560},"24":{"correct":10,"wrong":0,"review":1990,"wrong_absent":0,"review_known":1590},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":1600},"-4":{"correct":1520,"wrong":1,"review":479,"wrong_absent":1,"review_known":80},"-2":{"correct":1512,"wrong":1,"review":487,"wrong_absent":1,"review_known":88}},"change":{"gained":16,"lost":51,"new_errors":2,"removed_errors":1,"trace":[{"accepted_score":3.515,"filtered_scores":[1.062],"has_match":true},{"accepted_score":3.374,"filtered_scores":[0.492],"has_match":false}]}},"40":{"frozen":{"0":{"correct":1079,"wrong":1,"review":920,"wrong_absent":1,"review_known":121},"2":{"correct":1048,"wrong":0,"review":952,"wrong_absent":0,"review_known":152},"4":{"correct":1000,"wrong":0,"review":1000,"wrong_absent":0,"review_known":200},"6":{"correct":917,"wrong":0,"review":1083,"wrong_absent":0,"review_known":283},"8":{"correct":824,"wrong":0,"review":1176,"wrong_absent":0,"review_known":376},"10":{"correct":676,"wrong":0,"review":1324,"wrong_absent":0,"review_known":524},"12":{"correct":428,"wrong":0,"review":1572,"wrong_absent":0,"review_known":772},"14":{"correct":298,"wrong":0,"review":1702,"wrong_absent":0,"review_known":902},"16":{"correct":266,"wrong":0,"review":1734,"wrong_absent":0,"review_known":934},"18":{"correct":108,"wrong":0,"review":1892,"wrong_absent":0,"review_known":1092},"20":{"correct":37,"wrong":0,"review":1963,"wrong_absent":0,"review_known":1163},"22":{"correct":31,"wrong":0,"review":1969,"wrong_absent":0,"review_known":1169},"24":{"correct":7,"wrong":0,"review":1993,"wrong_absent":0,"review_known":1193},"1000":{"correct":0,"wrong":0,"review":2000,"wrong_absent":0,"review_known":1200},"-4":{"correct":1099,"wrong":1,"review":900,"wrong_absent":1,"review_known":101},"-2":{"correct":1091,"wrong":1,"review":908,"wrong_absent":1,"review_known":109}},"change":{"gained":27,"lost":36,"new_errors":3,"removed_errors":1,"trace":[{"accepted_score":5.173,"filtered_scores":[0.854],"has_match":false},{"accepted_score":3.374,"filtered_scores":[0.492],"has_match":false},{"accepted_score":3.515,"filtered_scores":[1.062],"has_match":false}]}}}}</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const data=JSON.parse(byId('results').textContent);
+const fmt=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const points=x=>x.toFixed(3).replace('.',',');
+let rate=20;
+const rows=(d,p,k)=>{
+  const group=d.scenarios[p];
+  return [['Mejor candidato',group.first],['Clave exacta',group.exact],
+          ['Modelo con filtro',group[k]],['Conflictos retenidos',d.posthoc[p].frozen[k]]];
+};
+function paint(){
+  const k=Number(byId('cut').value);
+  const missing=data.n*rate/100;
+  const rec=rows(data,rate,k);
+  const orig=rec[2][1], fixed=rec[3][1];
+  byId('score').textContent=String(k).replace('-','−')+' puntos';
+  byId('context').textContent=fmt(data.n-missing)+' fichas tienen pareja y '+fmt(missing)+' corresponden a clientes que faltan en el ERP.';
+  byId('rows').innerHTML=rec.map(([title,r],i)=>'<tr class="'+(i===2?'sel':'')+'"><th scope="row">'+title+'</th><td>'+fmt(r.correct)+'</td><td>'+fmt(r.wrong)+'</td><td>'+fmt(r.review)+'</td></tr>').join('');
+  byId('breakdown').textContent='En la fila resaltada, '+fmt(orig.review_known)+' de las '+fmt(orig.review)+' fichas pendientes sí tienen pareja. El resto corresponde a altas simuladas.';
+  let delta=orig.wrong-fixed.wrong, more=fixed.review-orig.review;
+  byId('note').innerHTML=k===data.threshold?
+    '<strong>Prueba el cambio de 0 a 2 puntos.</strong> El modelo recalcula los conflictos después de filtrar. La última fila conserva los que había al inicio. En el umbral de validación las dos filas coinciden.':
+    '<strong>¿Qué cambia al conservar los conflictos iniciales?</strong> '+fmt(more)+' revisiones adicionales y '+delta+' enlaces falsos menos frente al filtro recalculado, con el mismo umbral. Esta variante es exploratoria.';
+  document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.p)===rate)));
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.k)===k)));
+}
+const witness=data.posthoc[20].change.trace[0];
+byId('example').innerHTML='<div><span>Ficha A <small>Deja de competir al subir a 2</small></span><b>'+points(witness.filtered_scores[0])+' pts</b></div><div><span>Ficha B <small>Se acepta un enlace falso</small></span><b>'+points(witness.accepted_score)+' pts</b></div><div><span>Si se conserva el conflicto</span><strong>Revisión</strong></div>';
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{rate=Number(b.dataset.p);paint()}));
+document.querySelectorAll('[data-k]').forEach(b=>b.addEventListener('click',()=>{byId('cut').value=b.dataset.k;paint()}));
+byId('cut').addEventListener('input',paint);
+paint();
+</script>
+</html>
