@@ -4,6 +4,10 @@
 
 Start with the temporary ERP failure. Select **Reenviar factura** to see two delivery attempts and one posting, then switch to **Soporte** to check access controls. The browser runs a trained classifier and invoice rules with synthetic inputs. The example uses a simulated ERP and a recorded Qwen suggestion. The Python version can call Ollama locally.
 
+**[¿Es el mismo cliente? · CRM–ERP simulator](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/a267eabc3424a2535010f685c55f8cee90e74a6d/examples/crm_linkage/index.html)** · [Python, SQLite and results](examples/crm_linkage) · [Verified replay](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49066051547)
+
+Match 2,000 synthetic CRM records against a partially populated ERP. Start at 20% missing and raise the cutoff from 0 to 2. Two incorrect links leave review when competing claims disappear. Compare this with keeping the initial conflicts in review.
+
 **[What if the ERP commits but its reply never arrives?](examples/erp_recovery)** Four recovery strategies, 100 synthetic invoices each. Blind retries produced 20 extra postings. The legacy strategy avoided duplicates but left 10 invoices unresolved. [Inspect the measured results](examples/erp_recovery/results.json).
 
 **[TarjetaLab · Try the payment QA demo](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/ca894122986d02ddebb787b57ca47e7a71e0c265/examples/tarjetalab/index.html)** · [Source and manual test matrix](examples/tarjetalab) · [12 passing tests](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49008841913)
