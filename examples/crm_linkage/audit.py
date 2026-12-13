@@ -36,6 +36,9 @@ def audit(leaders, truth, erp):
             raise RuntimeError("Unexpected transition")
         traces.append(dict(accepted_score=round(leaders[s].score, 3),
                            filtered_scores=sorted(scores), has_match=truth[s] in erp))
+    # Set iteration order varies with the process hash seed. Keep the report stable.
+    traces.sort(key=lambda t: (t["accepted_score"], t["filtered_scores"], t["has_match"]),
+                reverse=True)
     return dict(frozen=stats, change=dict(gained=len(gained), lost=len(lost),
                 new_errors=len(wrong), removed_errors=sum(before[s] != truth[s] for s in lost),
                 trace=traces))

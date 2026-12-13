@@ -1057,16 +1057,16 @@
             "has_match": false
           },
           {
-            "accepted_score": 3.374,
+            "accepted_score": 3.515,
             "filtered_scores": [
-              0.492
+              1.062
             ],
             "has_match": false
           },
           {
-            "accepted_score": 3.515,
+            "accepted_score": 3.374,
             "filtered_scores": [
-              1.062
+              0.492
             ],
             "has_match": false
           }
