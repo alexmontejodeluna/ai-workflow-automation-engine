@@ -5,6 +5,11 @@ import hashlib
 import io
 import json
 import re
+import sqlite3
+from contextlib import closing
+
+from staging import stage
+from audit import audit
 import zipfile
 from pathlib import Path
 
@@ -56,9 +61,19 @@ def cohort(a, b, ids, missing):
     return crm, erp, truth
 
 
-def evaluate(data, model):
+def evaluate(data, model, stage_limit=None, diagnostics=None):
     crm, erp, truth = data
     leaders = rank(crm, erp, model)
+    if diagnostics is not None:
+        diagnostics.update(audit(leaders, truth, erp))
+    if stage_limit is not None:
+        proposed = propose(leaders, stage_limit)
+        with closing(sqlite3.connect(":memory:")) as db:
+            if stage(db, "demo", proposed) != len(crm) or stage(db, "demo", proposed) != 0:
+                raise RuntimeError("Staging replay failed")
+            stored = dict(db.execute("SELECT source_key, target_key FROM proposals"))
+            if stored != proposed:
+                raise RuntimeError("Stored decisions differ from proposals")
     return {p: measure(propose(leaders, p), truth, erp) for p in POLICIES}
 
 
@@ -69,8 +84,11 @@ def run(a, b):
     limit = choose(dev)
     report = {"fit_pairs": counts, "threshold": limit, "validation": dev[limit],
               "validation_n": len(validation), "n": len(holdout), "scenarios": {}}
+    report["posthoc"] = {}
     for rate in RATES:
-        result = evaluate(cohort(a, b, holdout, rate), model)
+        extra = {}
+        result = evaluate(cohort(a, b, holdout, rate), model, limit, extra)
+        report["posthoc"][str(rate)] = extra
         report["scenarios"][str(rate)] = {str(k): v for k, v in result.items()}
     return report
 
@@ -82,8 +100,9 @@ if __name__ == "__main__":
     cli.add_argument("--verify", type=Path)
     args = cli.parse_args()
     report = run(*load(args.wheel))
-    print("REPORT", json.dumps({k: v for k, v in report.items() if k != "scenarios"}))
+    print("REPORT", json.dumps({k: v for k, v in report.items() if k not in ("scenarios", "posthoc")}))
     for rate, data in report["scenarios"].items():
+        print("AUDIT", rate, json.dumps(report["posthoc"][rate], separators=(",", ":")))
         print("ROW", rate, json.dumps(data, separators=(",", ":")))
         print("SUMMARY", rate, data["first"], data["exact"], data[str(report["threshold"])])
     if args.save:
