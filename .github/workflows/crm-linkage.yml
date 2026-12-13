@@ -24,6 +24,7 @@ jobs:
       - name: Offline unit tests
         run: python -m unittest -v
       - name: Download the hash-pinned FEBRL data carrier
-        run: python -m pip download --only-binary=:all: --require-hashes --no-deps -r data.txt
+        run: |
+          python -m pip download --only-binary=:all: --require-hashes --no-deps -r data.txt
       - name: Train and evaluate the frozen policies
         run: python evaluate.py recordlinkage-0.16-py3-none-any.whl
