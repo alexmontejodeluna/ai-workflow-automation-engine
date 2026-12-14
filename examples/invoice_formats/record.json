@@ -1,0 +1,391 @@
+{
+  "engine": "tesseract 5.3.4",
+  "commit": "eb3a91150e72ddd81bf6beba448ff8fd26e3a53d",
+  "run": "https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49184901022",
+  "readings": {
+    "01/clear": {
+      "sha256": "2adae0118e02c9b03abb246c6dffdf687749b444799e17ebd516a2099fc0495d",
+      "text": "Factura: 00001\nPedido: 80001\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-01\nNet EUR: 110,00\nTax EUR: 23,10\nTotal EUR: 133,10"
+    },
+    "01/blur": {
+      "sha256": "9d37aa6500856d9e9403495991f7c16cbf874dec266f431e888dcfd1ea67b7d7",
+      "text": "Factura: 00001\nPedido: 80001\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-01\nNet EUR: 110,00\nTax EUR: 23,10\nTotal EUR: 133,10"
+    },
+    "02/clear": {
+      "sha256": "cbcfd840e42104ea4c494e91560b4db0d66db342d8099b327817a5284d6365fc",
+      "text": "Invoice: 00002\nOrder: 80002\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-02\nNet EUR: 120.00\nTax EUR: 25.20\nTotal EUR: 145.20"
+    },
+    "02/blur": {
+      "sha256": "1bb2627946dee8a6c56c8d9750b88f9a7848af840865aea02d76ef71feaac7ea",
+      "text": "Invoice: 00002\nOrder: 80002\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-02\nNet EUR: 120.00\nTax EUR: 25.20\nTotal EUR: 145.20"
+    },
+    "03/clear": {
+      "sha256": "f3f1e47f50e0b693d9191ef7ca5a8f6923a2039e7bf2c1a505a463d9a5599e37",
+      "text": "Orden de compra: 80003\nReferencia de facturacion: 00003\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-03\n\nNet EUR: 130,00\n\nTax EUR: 27,30\n\nTotal EUR: 157,30"
+    },
+    "03/blur": {
+      "sha256": "df3a374671967a7121c8c00e201d812c51843f18deafc917295736916605a062",
+      "text": "Orden de compra: 80003\nReferencia de facturación: 00003\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-03\n\nNet EUR: 130,00\n\nTax EUR: 27,30\n\nTotal EUR: 157,30"
+    },
+    "04/clear": {
+      "sha256": "e62d3d3a681a5fac8eb2cb75687387b5be320195ff0ca3dffe666d0a8e9793fb",
+      "text": "Purchase order: 80004\nBilling document ID: 00004\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-04\n\nNet EUR: 140.00\n\nTax EUR: 29.40\n\nTotal EUR: 169.40"
+    },
+    "04/blur": {
+      "sha256": "4cac658c2f01d4a068ff9737bfab5be36446749452b3657fc23f90bee8c915f8",
+      "text": "Purchase order: 80004\nBilling document ID: 00004\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-04\n\nNet EUR: 140.00\n\nTax EUR: 29.40\n\nTotal EUR: 169.40"
+    },
+    "05/clear": {
+      "sha256": "c3582aa98c8e3d40b2ff123b1adc91d1f205e33e53f161b36c4ef0881835c24b",
+      "text": "Factura: 00005\nPedido: 80005\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-05\nNet EUR: 150,00\nTax EUR: 31,50\nTotal EUR: 181,50"
+    },
+    "05/blur": {
+      "sha256": "3e87a8c7e141e228a0b92aaccbb5aa037a31096de0e095e9859950f2a5b4fd78",
+      "text": "Factura: 00005\nPedido: 80005\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-05\nNet EUR: 150,00\nTax EUR: 31,50\nTotal EUR: 181,50"
+    },
+    "06/clear": {
+      "sha256": "f3fb46802178b8e430fea131a6c45261a270d3554a9f9bbf3cae76069ff3780e",
+      "text": "Invoice: 00006\nOrder: 80006\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-06\nNet EUR: 160.00\nTax EUR: 33.60\nTotal EUR: 193.60"
+    },
+    "06/blur": {
+      "sha256": "a2cc487b638cbbae5065d0cf99a8149a89378be37d26cd21df53c54dbdf570b3",
+      "text": "Invoice: 00006\nOrder: 80006\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-06\nNet EUR: 160.00\nTax EUR: 33.60\nTotal EUR: 193.60"
+    },
+    "07/clear": {
+      "sha256": "ab820d9822476c9cf5f32238d34588abbdc8e967155e63c06125eba4ef973c0b",
+      "text": "Orden de compra: 80007\nReferencia de facturacion: 00007\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-07\n\nNet EUR: 100,00\n\nTax EUR: 21,00\n\nTotal EUR: 121,00"
+    },
+    "07/blur": {
+      "sha256": "d93b0528a8fcf2b811518ca90e0f576aaef70db1af188aafd7d990eca7c2d94d",
+      "text": "Orden de compra: 80007\nReferencia de facturación: 00007\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-07\n\nNet EUR: 100,00\n\nTax EUR: 21,00\n\nTotal EUR: 121,00"
+    },
+    "08/clear": {
+      "sha256": "e3527f85d798fbaa54faad07f7f4d342e4ad7de800f5c244b6d3a5321e3a3bc5",
+      "text": "Purchase order: 80008\nBilling document ID: 00008\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-08\n\nNet EUR: 110.00\n\nTax EUR: 23.10\n\nTotal EUR: 133.10"
+    },
+    "08/blur": {
+      "sha256": "0b69a8ad35925f7535f73818cff9e0cd7963f2e6101f2e7dceac885c5e1efd9f",
+      "text": "Purchase order: 80008\nBilling document ID: 00008\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-08\n\nNet EUR: 110.00\n\nTax EUR: 23.10\n\nTotal EUR: 133.10"
+    },
+    "09/clear": {
+      "sha256": "b1365e536af62c37fcd73a5ef1ba060992d7c674f50ff93fc4707ec919d09e63",
+      "text": "Factura: 00009\nPedido: 80009\nBuyer: ORG-1\nSupplier: SUP-5\nSeries: F\n\nDate: 2026-03-09\nNet EUR: 120,00\nTax EUR: 25,20\nTotal EUR: 145,20"
+    },
+    "09/blur": {
+      "sha256": "348fdc06171aee386490f31baacb8cec832536e7483c8a5a5ed2b8509cd0bc90",
+      "text": "Factura: 00009\nPedido: 80009\nBuyer: ORG-1\nSupplier: SUP-5\nSeries: F\n\nDate: 2026-03-09\nNet EUR: 120,00\nTax EUR: 25,20\nTotal EUR: 145,20"
+    },
+    "10/clear": {
+      "sha256": "2668572c608ef17d6cd7e4cb7872a0f610efe83aa4dbeaeaaff4b8b12d072cc7",
+      "text": "Invoice: 00010\nOrder: 80010\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-10\nNet EUR: 130.00\nTax EUR: 27.30\nTotal EUR: 157.30"
+    },
+    "10/blur": {
+      "sha256": "097b322476ae87d94eb7b229cb56462c589c08757f0da9b0c7f86fba37585013",
+      "text": "Invoice: 00010\nOrder: 80010\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-10\nNet EUR: 130.00\nTax EUR: 27.30\nTotal EUR: 157.30"
+    },
+    "11/clear": {
+      "sha256": "86a2a024890c2be162b7cb0f70bc4d7aad94647ecd80ed685e34fc3423c14d98",
+      "text": "Orden de compra: 80011\nReferencia de facturación: 00011\nBuyer: ORG-1\n\nSupplier: SUP-2\n\nSeries: F\n\nDate: 2026-03-11\n\nNet EUR: 140,00\n\nTax EUR: 29,40\n\nTotal EUR: 169,40"
+    },
+    "11/blur": {
+      "sha256": "b4f696f424c519516aee74684c10c54560da6d16b47b7f54b843971f39a2058c",
+      "text": "Orden de compra: 80011\nReferencia de facturación: 00011\nBuyer: ORG-1\n\nSupplier: SUP-2\n\nSeries: F\n\nDate: 2026-03-11\n\nNet EUR: 140,00\n\nTax EUR: 29,40\n\nTotal EUR: 169,40"
+    },
+    "12/clear": {
+      "sha256": "4b667e4e9a42eeed840a5e6a3522955067b3f76520aad1643d43fe13ac7bf51e",
+      "text": "Purchase order: 80012\nBilling document ID: 00012\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-12\n\nNet EUR: 150.00\n\nTax EUR: 31.50\n\nTotal EUR: 181.50"
+    },
+    "12/blur": {
+      "sha256": "30c7767ca16b1369cdf7d773be6a78fb225d50295424fe6e7e926bb37637bf02",
+      "text": "Purchase order: 80012\nBilling document ID: 00012\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-12\n\nNet EUR: 150.00\n\nTax EUR: 31.50\n\nTotal EUR: 181.50"
+    },
+    "13/clear": {
+      "sha256": "4bf28fb25c4efc8d3777c7d640bec2c96cafce3908b643fb210edb5957816694",
+      "text": "Factura: 00013\nPedido: 80013\nBuyer: ORG-1\nSupplier: SUP-4\nSeries: F\n\nDate: 2026-03-13\nNet EUR: 160,00\nTax EUR: 33,60\nTotal EUR: 193,60"
+    },
+    "13/blur": {
+      "sha256": "c0c761d0077d27a956607c82e19ee1db64d91c2faaabeaad42b42eb564ada0c7",
+      "text": "Factura: 00013\nPedido: 80013\nBuyer: ORG-1\nSupplier: SUP-4\nSeries: F\n\nDate: 2026-03-13\nNet EUR: 160,00\nTax EUR: 33,60\nTotal EUR: 193,60"
+    },
+    "14/clear": {
+      "sha256": "8cd5ed285ef48e22b7f83df5be8f643c3f379dd74f07adee47a0fc20035fce49",
+      "text": "Invoice: 00014\nOrder: 80014\nBuyer: ORG-1\nSupplier: SUP-5\nSeries: F\n\nDate: 2026-03-14\nNet EUR: 100.00\nTax EUR: 21.00\nTotal EUR: 121.00"
+    },
+    "14/blur": {
+      "sha256": "dc3e561bc0d06dc2f39f3415d44d801dea197742d8687e4e81e9a9353e3fd40b",
+      "text": "Invoice: 00014\nOrder: 80014\nBuyer: ORG-1\nSupplier: SUP-5\nSeries: F\n\nDate: 2026-03-14\nNet EUR: 100.00\nTax EUR: 21.00\nTotal EUR: 121.00"
+    },
+    "15/clear": {
+      "sha256": "315f06b35d0c9d24532366c83770e8ec6fc6de32a7e43643f231a7b08ed44a58",
+      "text": "Orden de compra: 80015\nReferencia de facturacion: 00015\nBuyer: ORG-1\n\nSupplier: SUP-1\n\nSeries: F\n\nDate: 2026-03-15\n\nNet EUR: 110,00\n\nTax EUR: 23,10\n\nTotal EUR: 133,10"
+    },
+    "15/blur": {
+      "sha256": "ae05118e43726b77ca52ed898ecb923ce3ffddc6fff0d6c0d383203172996be5",
+      "text": "Orden de compra: 80015\nReferencia de facturación: 00015\nBuyer: ORG-1\n\nSupplier: SUP-1\n\nSeries: F\n\nDate: 2026-03-15\n\nNet EUR: 110,00\n\nTax EUR: 23,10\n\nTotal EUR: 133,10"
+    },
+    "16/clear": {
+      "sha256": "637b258170bd74a879a204f1c267b37c234f1ddac12100472caf0f4e38cdfb8e",
+      "text": "Purchase order: 80016\nBilling document ID: 00016\nBuyer: ORG-1\n\nSupplier: SUP-2\n\nSeries: F\n\nDate: 2026-03-16\n\nNet EUR: 120.00\n\nTax EUR: 25.20\n\nTotal EUR: 145.20"
+    },
+    "16/blur": {
+      "sha256": "3f88d37d9fef49f8a0e369f024bcfc3a506d22f2eb29ed762d0ac742d739159a",
+      "text": "Purchase order: 80016\nBilling document ID: 00016\nBuyer: ORG-1\n\nSupplier: SUP-2\n\nSeries: F\n\nDate: 2026-03-16\n\nNet EUR: 120.00\n\nTax EUR: 25.20\n\nTotal EUR: 145.20"
+    },
+    "17/clear": {
+      "sha256": "5413c1cc426160bcfa27e30a835e267a5d01c862bd23e1081a1e9d2e66865b90",
+      "text": "Factura: 00017\nPedido: 80017\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-17\nNet EUR: 130,00\nTax EUR: 27,30\nTotal EUR: 157,30"
+    },
+    "17/blur": {
+      "sha256": "a79c93ff91ec64a5ebdf186f776dc7dfe4e427037ec4c1751bae988ccfbf1d96",
+      "text": "Factura: 00017\nPedido: 80017\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-17\nNet EUR: 130,00\nTax EUR: 27,30\nTotal EUR: 157,30"
+    },
+    "18/clear": {
+      "sha256": "11c40a55e6a40bee4bae849d6ab3530cbe15b4289830d16c05b748696ef9580f",
+      "text": "Invoice: 00018\nOrder: 80018\nBuyer: ORG-1\nSupplier: SUP-4\nSeries: F\n\nDate: 2026-03-18\nNet EUR: 140.00\nTax EUR: 29.40\nTotal EUR: 169.40"
+    },
+    "18/blur": {
+      "sha256": "331032968a7ce58a6abdc258a4f4ab8864047212c94cc1d5484a48680fe4fc1b",
+      "text": "Invoice: 00018\nOrder: 80018\nBuyer: ORG-1\nSupplier: SUP-4\nSeries: F\n\nDate: 2026-03-18\nNet EUR: 140.00\nTax EUR: 29.40\nTotal EUR: 169.40"
+    },
+    "19/clear": {
+      "sha256": "827b42b1727ec87bed0204936d813d0873fbba2634371805f8a060e1b4fd9e8d",
+      "text": "Orden de compra: 80019\nReferencia de facturacion: 00019\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-19\n\nNet EUR: 150,00\n\nTax EUR: 31,50\n\nTotal EUR: 181,50"
+    },
+    "19/blur": {
+      "sha256": "fe47fe2e7777e9a41d0a5673a4ee5f194e4c7ff6849a91f33421a83d052dbfb7",
+      "text": "Orden de compra: 80019\nReferencia de facturación: 00019\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-19\n\nNet EUR: 150,00\n\nTax EUR: 31,50\n\nTotal EUR: 181,50"
+    },
+    "20/clear": {
+      "sha256": "2ab1d81414a373c8a69e69019035701deae8dd733c671db783b70f1ec1de9762",
+      "text": "Purchase order: 80020\nBilling document ID: 00020\nBuyer: ORG-1\n\nSupplier: SUP-1\n\nSeries: F\n\nDate: 2026-03-20\n\nNet EUR: 160.00\n\nTax EUR: 33.60\n\nTotal EUR: 193.60"
+    },
+    "20/blur": {
+      "sha256": "699264aedbba19bf6477419a566778946e23ddb1555ca790f95a1e05c61fcfcc",
+      "text": "Purchase order: 80020\nBilling document ID: 00020\nBuyer: ORG-1\n\nSupplier: SUP-1\n\nSeries: F\n\nDate: 2026-03-20\n\nNet EUR: 160.00\n\nTax EUR: 33.60\n\nTotal EUR: 193.60"
+    },
+    "21/clear": {
+      "sha256": "9072652f7e8539a9a03dcdc002c8c354ba38e6fd63e8a72838d05095315038e8",
+      "text": "Factura: 00021\nPedido: 80021\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-21\nNet EUR: 100,00\nTax EUR: 21,00\nTotal EUR: 121,00"
+    },
+    "21/blur": {
+      "sha256": "df920802b4d09db62f2373ed76f8d1ebb2f4ad87203b4d58456124798be7ad06",
+      "text": "Factura: 00021\nPedido: 80021\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-21\nNet EUR: 100,00\nTax EUR: 21,00\nTotal EUR: 121,00"
+    },
+    "22/clear": {
+      "sha256": "4c33f50077bcc87530ae45cb478aeb713bc413484140473c63667f04d46135e9",
+      "text": "Invoice: 00022\nOrder: 80022\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-22\nNet EUR: 110.00\nTax EUR: 23.10\nTotal EUR: 133.10"
+    },
+    "22/blur": {
+      "sha256": "322f093c025e9ae5b4243628153ce939e9266dc1a9f96228d0fb59173afa68b7",
+      "text": "Invoice: 00022\nOrder: 80022\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-22\nNet EUR: 110.00\nTax EUR: 23.10\nTotal EUR: 133.10"
+    },
+    "23/clear": {
+      "sha256": "2efeace3c891dfd89637592d78dfc4cede05c050bddd197743933b1fa7a94e4c",
+      "text": "Orden de compra: 80023\nReferencia de facturacion: 00023\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-23\n\nNet EUR: 120,00\n\nTax EUR: 25,20\n\nTotal EUR: 145,20"
+    },
+    "23/blur": {
+      "sha256": "08b9e334698dd031d20f1e8ba32f14cb0bb64c732dd054a570471295bab7bb79",
+      "text": "Orden de compra: 80023\nReferencia de facturación: 00023\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-23\n\nNet EUR: 120,00\n\nTax EUR: 25,20\n\nTotal EUR: 145,20"
+    },
+    "24/clear": {
+      "sha256": "bbe2a10a5034bc4c0828c82c4fffab25d48723300afd61ea70846325de855346",
+      "text": "Purchase order: 80024\nBilling document ID: 00024\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-24\n\nNet EUR: 130.00\n\nTax EUR: 27.30\n\nTotal EUR: 157.30"
+    },
+    "24/blur": {
+      "sha256": "c4c36dbd27e775a2be23e6a6bd2b4a5266c6218d94a3951fa50f42197c46bd33",
+      "text": "Purchase order: 80024\nBilling document ID: 00024\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-24\n\nNet EUR: 130.00\n\nTax EUR: 27.30\n\nTotal EUR: 157.30"
+    },
+    "25/clear": {
+      "sha256": "0e9ebfbf33a42ee236d805af29eaf8f95c7d76c1030da8e5524224f25993cee1",
+      "text": "Factura: 00025\nPedido: 80025\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-25\nNet EUR: 150,00\nTax EUR: 31,50\nTotal EUR: 181,50"
+    },
+    "25/blur": {
+      "sha256": "36139f11035ca7ecc077e16f42fff6e43c5b69406f3a0fb5e027259dc89d6b39",
+      "text": "Factura: 00025\nPedido: 80025\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-25\nNet EUR: 150,00\nTax EUR: 31,50\nTotal EUR: 181,50"
+    },
+    "26/clear": {
+      "sha256": "4cc63af67f733933e4a7c80f36952d4496c95da70b23fad5ff2efd14eb5532cf",
+      "text": "Invoice: 00026\nOrder: 80026\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-26\nNet EUR: 160.00\nTax EUR: 33.60\nTotal EUR: 193.60"
+    },
+    "26/blur": {
+      "sha256": "4120c513bf3159d4279e44c1166c0bc0ff592fdf621380044fb91aeedc3e6636",
+      "text": "Invoice: 00026\nOrder: 80026\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-26\nNet EUR: 160.00\nTax EUR: 33.60\nTotal EUR: 193.60"
+    },
+    "27/clear": {
+      "sha256": "09beab124e7b14d0d572f56bd3411c67609db7f4aa742263c8ac9d99c72e8159",
+      "text": "Orden de compra: 80027\nReferencia de facturacion: 00027\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-27\n\nNet EUR: 170,00\n\nTax EUR: 35,70\n\nTotal EUR: 205,70"
+    },
+    "27/blur": {
+      "sha256": "c548e28172f866258c0d27a55583e5fe179bc4d63bd66d22ca05b79c9f645ad2",
+      "text": "Orden de compra: 80027\nReferencia de facturación: 00027\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-27\n\nNet EUR: 170,00\n\nTax EUR: 35,70\n\nTotal EUR: 205,70"
+    },
+    "28/clear": {
+      "sha256": "c5a5ce15d8c806ead2a9dc92873dc74d2629f2a0c8459feb1b7df4b5608afb01",
+      "text": "Purchase order: 80028\nBilling document ID: 00028\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-28\n\nNet EUR: 110.00\n\nTax EUR: 23.10\n\nTotal EUR: 133.10"
+    },
+    "28/blur": {
+      "sha256": "665f7dd5caa6fdd9a56692236ce487098c14ed780aa65d0356be6d3d3ed9bc70",
+      "text": "Purchase order: 80028\nBilling document ID: 00028\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-28\n\nNet EUR: 110.00\n\nTax EUR: 23.10\n\nTotal EUR: 133.10"
+    },
+    "29/clear": {
+      "sha256": "b6370a0baf5a765ee1575e35dce73660551b36852e534f1a241f551f2e145312",
+      "text": "Factura: 00029\nPedido: 80029\nBuyer: ORG-1\nSupplier: SUP-5\nSeries: F\n\nDate: 2026-03-01\nNet EUR: 111,00\nTax EUR: 22,10\nTotal EUR: 133,10"
+    },
+    "29/blur": {
+      "sha256": "a2c7bb1f1fe0f1ac7ca00ad5b3a55b22654a87ccfc1c27ef230bccb395cd8e60",
+      "text": "Factura: 00029\nPedido: 80029\nBuyer: ORG-1\nSupplier: SUP-5\nSeries: F\n\nDate: 2026-03-01\nNet EUR: 111,00\nTax EUR: 22,10\nTotal EUR: 133,10"
+    },
+    "30/clear": {
+      "sha256": "45148877e94301d9f111fbeee621d63558c81ab1a5d10b4bbb5d4af4938f7d0e",
+      "text": "Invoice: 00030\nOrder: 80030\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-02\nNet EUR: 121.00\nTax EUR: 24.20\nTotal EUR: 145.20"
+    },
+    "30/blur": {
+      "sha256": "2e15517b0b31a5ece6729f84a4df66294e0da1f6c379593c25c48b0c22b915fb",
+      "text": "Invoice: 00030\nOrder: 80030\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-02\nNet EUR: 121.00\nTax EUR: 24.20\nTotal EUR: 145.20"
+    },
+    "31/clear": {
+      "sha256": "6fbf653630dc7545494b76fa6e66ba70562c641d67686770376e7df65931d7e4",
+      "text": "Orden de compra: 80031\nReferencia de facturacion: 00031\nBuyer: ORG-1\n\nSupplier: SUP-2\n\nSeries: F\n\nDate: 2026-03-03\n\nNet EUR: 131,00\n\nTax EUR: 26,30\n\nTotal EUR: 157,30"
+    },
+    "31/blur": {
+      "sha256": "44c020b2daca0423231fe953546037caa48f15c0c43e7c9016048cc09421df10",
+      "text": "Orden de compra: 80031\nReferencia de facturación: 00031\nBuyer: ORG-1\n\nSupplier: SUP-2\n\nSeries: F\n\nDate: 2026-03-03\n\nNet EUR: 131,00\n\nTax EUR: 26,30\n\nTotal EUR: 157,30"
+    },
+    "32/clear": {
+      "sha256": "8baabcc969c85d67e7ad832d5d27949d47b96c36bdec82a7fdc7720d34e58bec",
+      "text": "Purchase order: 80032\nBilling document ID: 00032\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-04\n\nNet EUR: 141.00\n\nTax EUR: 28.40\n\nTotal EUR: 169.40"
+    },
+    "32/blur": {
+      "sha256": "090c00167148f80ec4827be8b90b5733776f41ec370a1ff05548c7a78e8aa10f",
+      "text": "Purchase order: 80032\nBilling document ID: 00032\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-04\n\nNet EUR: 141.00\n\nTax EUR: 28.40\n\nTotal EUR: 169.40"
+    },
+    "33/clear": {
+      "sha256": "ddf11002d0c3cb720e076ece7669c0ed8396983f02340a849e5c6bd1aa68d320",
+      "text": "Factura: 00033\nPedido: 80033\nBuyer: ORG-1\nSupplier: SUP-9\nSeries: F\n\nDate: 2026-03-05\nNet EUR: 150,00\nTax EUR: 31,50\nTotal EUR: 181,50"
+    },
+    "33/blur": {
+      "sha256": "053e727b3d7c2cb8cfae49d33baddebde2b06720c1bb5f3c68b73efa29c7e063",
+      "text": "Factura: 00033\nPedido: 80033\nBuyer: ORG-1\nSupplier: SUP-9\nSeries: F\n\nDate: 2026-03-05\nNet EUR: 150,00\nTax EUR: 31,50\nTotal EUR: 181,50"
+    },
+    "34/clear": {
+      "sha256": "f6ed485d860bb7a5c676ba58c5e42257cb8f733659fca0ef3988077ebfe88049",
+      "text": "Invoice: 00034\nOrder: 80034\nBuyer: ORG-1\nSupplier: SUP-9\nSeries: F\n\nDate: 2026-03-06\nNet EUR: 160.00\nTax EUR: 33.60\nTotal EUR: 193.60"
+    },
+    "34/blur": {
+      "sha256": "aa79ccb0103520ac4a4f032d25d9fa1ca1ec9c43e202de8b802f05e5d06fbb83",
+      "text": "Invoice: 00034\nOrder: 80034\nBuyer: ORG-1\nSupplier: SUP-9\nSeries: F\n\nDate: 2026-03-06\nNet EUR: 160.00\nTax EUR: 33.60\nTotal EUR: 193.60"
+    },
+    "35/clear": {
+      "sha256": "f2cabd5d0c114e349cb97e4c0378cbba983f3fcb61e0cd1e29d120de52acb26d",
+      "text": "Orden de compra: 80035\nReferencia de facturacion: 00035\nBuyer: ORG-1\n\nSupplier: SUP-9\n\nSeries: F\n\nDate: 2026-03-07\n\nNet EUR: 100,00\n\nTax EUR: 21,00\n\nTotal EUR: 121,00"
+    },
+    "35/blur": {
+      "sha256": "58b487443c8475a09a73e56187c8a4155b821c2463d7e4899ecd15fc49431000",
+      "text": "Orden de compra: 80035\nReferencia de facturación: 00035\nBuyer: ORG-1\n\nSupplier: SUP-9\n\nSeries: F\n\nDate: 2026-03-07\n\nNet EUR: 100,00\n\nTax EUR: 21,00\n\nTotal EUR: 121,00"
+    },
+    "36/clear": {
+      "sha256": "9d384d077d22d39a026c44eb64ca65fa47bd4a594afbdba7b42f4149c36783e3",
+      "text": "Purchase order: 80036\nBilling document ID: 00036\nBuyer: ORG-1\n\nSupplier: SUP-9\n\nSeries: F\n\nDate: 2026-03-08\n\nNet EUR: 110.00\n\nTax EUR: 23.10\n\nTotal EUR: 133.10"
+    },
+    "36/blur": {
+      "sha256": "0e3f5ab1725628d6465532a879ef2b564149e08e4d4bc942909f55224e07c610",
+      "text": "Purchase order: 80036\nBilling document ID: 00036\nBuyer: ORG-1\n\nSupplier: SUP-9\n\nSeries: F\n\nDate: 2026-03-08\n\nNet EUR: 110.00\n\nTax EUR: 23.10\n\nTotal EUR: 133.10"
+    },
+    "37/clear": {
+      "sha256": "f585f65c33281a35ff5b312f3a082ab9ebc2fc8f2d5117261a6b71355793e905",
+      "text": "Factura: 37\nPedido: 80037\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-09\nNet EUR: 120,00\nTax EUR: 25,20\nTotal EUR: 145,20"
+    },
+    "37/blur": {
+      "sha256": "6903f56e07c9d26a3df06ee1c0cb442ef5877df6b743c34f05aaa0494d3a151a",
+      "text": "Factura: 37\nPedido: 80037\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-09\nNet EUR: 120,00\nTax EUR: 25,20\nTotal EUR: 145,20"
+    },
+    "38/clear": {
+      "sha256": "e3dc3f0ab705f300e7c285b7242b2c880394f90bb26581845d414e422df632be",
+      "text": "Invoice: 38\nOrder: 80038\nBuyer: ORG-1\nSupplier: SUP-4\nSeries: F\n\nDate: 2026-03-10\nNet EUR: 130.00\nTax EUR: 27.30\nTotal EUR: 157.30"
+    },
+    "38/blur": {
+      "sha256": "a044e7a748006f64ae5bbcba5f81201bf5e6004b25bea5ca65863b3dc6697077",
+      "text": "Invoice: 38\nOrder: 80038\nBuyer: ORG-1\nSupplier: SUP-4\nSeries: F\n\nDate: 2026-03-10\nNet EUR: 130.00\nTax EUR: 27.30\nTotal EUR: 157.30"
+    },
+    "39/clear": {
+      "sha256": "c5377b558e848331074f246a4809e85550d50ba3366730293d92e3be0dbacd4d",
+      "text": "Orden de compra: 80039\nReferencia de facturacion: 39\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-11\n\nNet EUR: 140,00\n\nTax EUR: 29,40\n\nTotal EUR: 169,40"
+    },
+    "39/blur": {
+      "sha256": "d9a293abffdcd9fc2fa15a38fc7b9a1186caaae09f4197f007044bd0ab55b797",
+      "text": "Orden de compra: 80039\nReferencia de facturación: 39\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-11\n\nNet EUR: 140,00\n\nTax EUR: 29,40\n\nTotal EUR: 169,40"
+    },
+    "40/clear": {
+      "sha256": "61a0867656a3a009c152f10f28a471b3561195509ee5e47efe637c846ddfe2dd",
+      "text": "Purchase order: 80040\nBilling document ID: 40\nBuyer: ORG-1\n\nSupplier: SUP-1\n\nSeries: F\n\nDate: 2026-03-12\n\nNet EUR: 150.00\n\nTax EUR: 31.50\n\nTotal EUR: 181.50"
+    },
+    "40/blur": {
+      "sha256": "e7aa337844c05247170b9c388320fd2dad58b4dfbd877a4585432745f41d5865",
+      "text": "Purchase order: 80040\nBilling document ID: 40\nBuyer: ORG-1\n\nSupplier: SUP-1\n\nSeries: F\n\nDate: 2026-03-12\n\nNet EUR: 150.00\n\nTax EUR: 31.50\n\nTotal EUR: 181.50"
+    },
+    "41/clear": {
+      "sha256": "c887378a921a87cb186ae34515d03228b249e9125f4892be8bb874e32e3f2fa2",
+      "text": "Factura: -\nPedido: 80041\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-13\nNet EUR: 160,00\nTax EUR: 33,60\nTotal EUR: 193,60"
+    },
+    "41/blur": {
+      "sha256": "bd4b36defeee435c99c9c51179a1d476067087f590d7fc48f9a8eac405f1adf8",
+      "text": "Factura: -\nPedido: 80041\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-13\nNet EUR: 160,00\nTax EUR: 33,60\nTotal EUR: 193,60"
+    },
+    "42/clear": {
+      "sha256": "7c09529a07df8fd559464fe9c0e058dc95570ff41beecdd313f3cf2e5edbb723",
+      "text": "Invoice: -\n\nOrder: 80042\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-14\nNet EUR: 100.00\nTax EUR: 21.00\nTotal EUR: 121.00"
+    },
+    "42/blur": {
+      "sha256": "aae682fd6249dd4b7c8ebc83bfb4e4628c4da27a5bfbaff0506c150cdfffed1e",
+      "text": "Invoice: -\n\nOrder: 80042\nBuyer: ORG-1\nSupplier: SUP-3\nSeries: F\n\nDate: 2026-03-14\nNet EUR: 100.00\nTax EUR: 21.00\nTotal EUR: 121.00"
+    },
+    "43/clear": {
+      "sha256": "71af2ca769ee5a94a2e01ee133fb1c3b73e07434a083af778d53de355d613550",
+      "text": "Orden de compra: 80043\nReferencia de facturacion: -\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-15\n\nNet EUR: 110,00\n\nTax EUR: 23,10\n\nTotal EUR: 133,10"
+    },
+    "43/blur": {
+      "sha256": "04ea3f25ec88f1a507087a06a37abd88c1311462047a3fa3440938a9e466da38",
+      "text": "Orden de compra: 80043\nReferencia de facturación: -\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-15\n\nNet EUR: 110,00\n\nTax EUR: 23,10\n\nTotal EUR: 133,10"
+    },
+    "44/clear": {
+      "sha256": "049f6bdc9218fb6efceaf00c7844c5d17e0d03d38f34643b61ae85973b2445b2",
+      "text": "Purchase order: 80044\nBilling document ID: -\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-16\n\nNet EUR: 120.00\n\nTax EUR: 25.20\n\nTotal EUR: 145.20"
+    },
+    "44/blur": {
+      "sha256": "cf0f33737aee283e4c2fd071602daba11d26be96903f6bbddd5ebc5b2993bfa2",
+      "text": "Purchase order: 80044\nBilling document ID: -\nBuyer: ORG-1\n\nSupplier: SUP-5\n\nSeries: F\n\nDate: 2026-03-16\n\nNet EUR: 120.00\n\nTax EUR: 25.20\n\nTotal EUR: 145.20"
+    },
+    "45/clear": {
+      "sha256": "8b8855ada86c2d15a3c67effb9715d8d09d46d3cf598c3c5755002728b461079",
+      "text": "Factura: -\nPedido: 80045\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-17\nNet EUR: 130,00\nTax EUR: 27,30\nTotal EUR: 157,30"
+    },
+    "45/blur": {
+      "sha256": "3e50a945450c54578ff0609b19baa1daa2200c103104a2fb38e35dd1defc8fb9",
+      "text": "Factura: -\nPedido: 80045\nBuyer: ORG-1\nSupplier: SUP-1\nSeries: F\n\nDate: 2026-03-17\nNet EUR: 130,00\nTax EUR: 27,30\nTotal EUR: 157,30"
+    },
+    "46/clear": {
+      "sha256": "f8784119cfc3da8c837dd21d319b72f89c8a90ca94683ac88c9b1bcc7ef307bf",
+      "text": "Invoice: -\n\nOrder: 80046\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-18\nNet EUR: 140.00\nTax EUR: 29.40\nTotal EUR: 169.40"
+    },
+    "46/blur": {
+      "sha256": "fbff9959557de1b81426218a26359eed29751536d99c8571e5989bb44394a905",
+      "text": "Invoice: -\n\nOrder: 80046\nBuyer: ORG-1\nSupplier: SUP-2\nSeries: F\n\nDate: 2026-03-18\nNet EUR: 140.00\nTax EUR: 29.40\nTotal EUR: 169.40"
+    },
+    "47/clear": {
+      "sha256": "ebed1340eae679bdeb4f07e313c9132619e83cc15c8711ac30a38b7965c65e26",
+      "text": "Orden de compra: 80047\nReferencia de facturacion: -\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-19\n\nNet EUR: 150,00\n\nTax EUR: 31,50\n\nTotal EUR: 181,50"
+    },
+    "47/blur": {
+      "sha256": "634c0de1032c822b0f0b0d8f3434b0cb4284c2305e174f6f3ed1ee17638f8311",
+      "text": "Orden de compra: 80047\nReferencia de facturación: -\nBuyer: ORG-1\n\nSupplier: SUP-3\n\nSeries: F\n\nDate: 2026-03-19\n\nNet EUR: 150,00\n\nTax EUR: 31,50\n\nTotal EUR: 181,50"
+    },
+    "48/clear": {
+      "sha256": "16fc377eab3f9190e5a92bb80a4edc894fd1aae1e09bb29fa8395f220508b2b6",
+      "text": "Purchase order: 80048\nBilling document ID: -\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-20\n\nNet EUR: 160.00\n\nTax EUR: 33.60\n\nTotal EUR: 193.60"
+    },
+    "48/blur": {
+      "sha256": "276c6101ef67e148c5c26cc2b4b168543d12a188a983a4c34af3cc11801bd690",
+      "text": "Purchase order: 80048\nBilling document ID: -\nBuyer: ORG-1\n\nSupplier: SUP-4\n\nSeries: F\n\nDate: 2026-03-20\n\nNet EUR: 160.00\n\nTax EUR: 33.60\n\nTotal EUR: 193.60"
+    }
+  }
+}

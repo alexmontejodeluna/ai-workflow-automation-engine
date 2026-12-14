@@ -1,0 +1,182 @@
+{
+  "engine": "tesseract 5.3.4",
+  "transcript": "https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49184901022",
+  "pairs": 48,
+  "expected_copies": 24,
+  "original_key_matches": {
+    "same_source_id": 24,
+    "new_source_id": 0
+  },
+  "metrics": {
+    "clear": {
+      "shortcut": {
+        "copies_found": 24,
+        "false_merges": 16,
+        "reviews": 8,
+        "extra_reviews": 4,
+        "separate_bills": 0,
+        "matrix": {
+          "one": {
+            "one": 24,
+            "review": 0,
+            "two": 0
+          },
+          "review": {
+            "one": 12,
+            "review": 4,
+            "two": 0
+          },
+          "two": {
+            "one": 4,
+            "review": 4,
+            "two": 0
+          }
+        }
+      },
+      "full": {
+        "copies_found": 24,
+        "false_merges": 0,
+        "reviews": 24,
+        "extra_reviews": 8,
+        "separate_bills": 0,
+        "matrix": {
+          "one": {
+            "one": 24,
+            "review": 0,
+            "two": 0
+          },
+          "review": {
+            "one": 0,
+            "review": 16,
+            "two": 0
+          },
+          "two": {
+            "one": 0,
+            "review": 8,
+            "two": 0
+          }
+        }
+      },
+      "field_differences": {
+        "buyer": 0,
+        "supplier": 0,
+        "series": 0,
+        "number": 0,
+        "issued": 0,
+        "net": 0,
+        "tax": 0,
+        "total": 0
+      }
+    },
+    "blur": {
+      "shortcut": {
+        "copies_found": 24,
+        "false_merges": 16,
+        "reviews": 8,
+        "extra_reviews": 4,
+        "separate_bills": 0,
+        "matrix": {
+          "one": {
+            "one": 24,
+            "review": 0,
+            "two": 0
+          },
+          "review": {
+            "one": 12,
+            "review": 4,
+            "two": 0
+          },
+          "two": {
+            "one": 4,
+            "review": 4,
+            "two": 0
+          }
+        }
+      },
+      "full": {
+        "copies_found": 24,
+        "false_merges": 0,
+        "reviews": 24,
+        "extra_reviews": 8,
+        "separate_bills": 0,
+        "matrix": {
+          "one": {
+            "one": 24,
+            "review": 0,
+            "two": 0
+          },
+          "review": {
+            "one": 0,
+            "review": 16,
+            "two": 0
+          },
+          "two": {
+            "one": 0,
+            "review": 8,
+            "two": 0
+          }
+        }
+      },
+      "field_differences": {
+        "buyer": 0,
+        "supplier": 0,
+        "series": 0,
+        "number": 0,
+        "issued": 0,
+        "net": 0,
+        "tax": 0,
+        "total": 0
+      }
+    },
+    "xml": {
+      "shortcut": {
+        "copies_found": 24,
+        "false_merges": 16,
+        "reviews": 8,
+        "extra_reviews": 4,
+        "separate_bills": 0,
+        "matrix": {
+          "one": {
+            "one": 24,
+            "review": 0,
+            "two": 0
+          },
+          "review": {
+            "one": 12,
+            "review": 4,
+            "two": 0
+          },
+          "two": {
+            "one": 4,
+            "review": 4,
+            "two": 0
+          }
+        }
+      },
+      "full": {
+        "copies_found": 24,
+        "false_merges": 0,
+        "reviews": 16,
+        "extra_reviews": 0,
+        "separate_bills": 8,
+        "matrix": {
+          "one": {
+            "one": 24,
+            "review": 0,
+            "two": 0
+          },
+          "review": {
+            "one": 0,
+            "review": 16,
+            "two": 0
+          },
+          "two": {
+            "one": 0,
+            "review": 0,
+            "two": 8
+          }
+        }
+      }
+    }
+  }
+}
