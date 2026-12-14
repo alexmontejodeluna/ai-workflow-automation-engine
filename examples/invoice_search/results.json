@@ -1,0 +1,734 @@
+{
+  "archive": 8247,
+  "data": {
+    "invoices": 19959,
+    "lines": 541909,
+    "sha256": "f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b",
+    "source": "https://archive.ics.uci.edu/static/public/352/online+retail.zip"
+  },
+  "examples": {
+    "collision": {
+      "case": "digit",
+      "order": {
+        "gate": [
+          [
+            "near",
+            true,
+            true,
+            true
+          ],
+          [
+            "same",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ]
+        ],
+        "id": [
+          [
+            "same",
+            true,
+            false,
+            false
+          ]
+        ],
+        "model": [
+          [
+            "near",
+            true,
+            true,
+            true
+          ],
+          [
+            "same",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ]
+        ],
+        "rules": [
+          [
+            "same",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            true,
+            true
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ]
+        ],
+        "strict": [
+          [
+            "near",
+            true,
+            true,
+            true
+          ]
+        ]
+      },
+      "pool": 8
+    },
+    "false_alert": {
+      "case": "new",
+      "order": {
+        "gate": [
+          [
+            "near",
+            true,
+            false,
+            false
+          ]
+        ],
+        "id": [],
+        "model": [
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            false,
+            false,
+            false
+          ]
+        ],
+        "rules": [
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            false,
+            false,
+            false
+          ]
+        ],
+        "strict": []
+      },
+      "pool": 2
+    },
+    "second_or_third": {
+      "case": "double",
+      "order": {
+        "gate": [
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            true
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ]
+        ],
+        "id": [],
+        "model": [
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            true
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ]
+        ],
+        "rules": [
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            true
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ],
+          [
+            "near",
+            true,
+            false,
+            false
+          ]
+        ],
+        "strict": []
+      },
+      "pool": 7
+    }
+  },
+  "k": [
+    1,
+    3,
+    5
+  ],
+  "new": 2053,
+  "scenarios": {
+    "blind": {
+      "max_pool": 8,
+      "methods": {
+        "gate": {
+          "alerts": 11,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            11,
+            11,
+            11
+          ]
+        },
+        "id": {
+          "alerts": 0,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            0,
+            0,
+            0
+          ]
+        },
+        "model": {
+          "alerts": 1054,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            1054,
+            1298,
+            1339
+          ]
+        },
+        "rules": {
+          "alerts": 1054,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            1054,
+            1298,
+            1339
+          ]
+        },
+        "strict": {
+          "alerts": 11,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            11,
+            11,
+            11
+          ]
+        }
+      },
+      "n": 8247,
+      "pool": 1351,
+      "reachable": 0,
+      "wrong_id": 0
+    },
+    "clean": {
+      "max_pool": 47,
+      "methods": {
+        "gate": {
+          "alerts": 8247,
+          "hit": [
+            8247,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            24587,
+            39932
+          ]
+        },
+        "id": {
+          "alerts": 8247,
+          "hit": [
+            8247,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            8247,
+            8247
+          ]
+        },
+        "model": {
+          "alerts": 8247,
+          "hit": [
+            8247,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            24741,
+            41230
+          ]
+        },
+        "rules": {
+          "alerts": 8247,
+          "hit": [
+            8247,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            24741,
+            41230
+          ]
+        },
+        "strict": {
+          "alerts": 8247,
+          "hit": [
+            8247,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            8295,
+            8295
+          ]
+        }
+      },
+      "n": 8247,
+      "pool": 135491,
+      "reachable": 8247,
+      "wrong_id": 0
+    },
+    "digit": {
+      "max_pool": 47,
+      "methods": {
+        "gate": {
+          "alerts": 8247,
+          "hit": [
+            8244,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            20122,
+            29372
+          ]
+        },
+        "id": {
+          "alerts": 3603,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            3603,
+            3603,
+            3603
+          ]
+        },
+        "model": {
+          "alerts": 8247,
+          "hit": [
+            8244,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            24730,
+            41133
+          ]
+        },
+        "rules": {
+          "alerts": 8247,
+          "hit": [
+            7075,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            24730,
+            41133
+          ]
+        },
+        "strict": {
+          "alerts": 8247,
+          "hit": [
+            8244,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            8295,
+            8295
+          ]
+        }
+      },
+      "n": 8247,
+      "pool": 124627,
+      "reachable": 8247,
+      "wrong_id": 3603
+    },
+    "double": {
+      "max_pool": 27,
+      "methods": {
+        "gate": {
+          "alerts": 8247,
+          "hit": [
+            2889,
+            5167,
+            6464
+          ],
+          "shown": [
+            8247,
+            20105,
+            29347
+          ]
+        },
+        "id": {
+          "alerts": 3603,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            3603,
+            3603,
+            3603
+          ]
+        },
+        "model": {
+          "alerts": 8247,
+          "hit": [
+            2889,
+            5167,
+            6464
+          ],
+          "shown": [
+            8247,
+            24730,
+            41131
+          ]
+        },
+        "rules": {
+          "alerts": 8247,
+          "hit": [
+            2452,
+            5120,
+            6455
+          ],
+          "shown": [
+            8247,
+            24730,
+            41131
+          ]
+        },
+        "strict": {
+          "alerts": 11,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            11,
+            11,
+            11
+          ]
+        }
+      },
+      "n": 8247,
+      "pool": 122585,
+      "reachable": 8247,
+      "wrong_id": 3603
+    },
+    "missing": {
+      "max_pool": 26,
+      "methods": {
+        "gate": {
+          "alerts": 8247,
+          "hit": [
+            8223,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            8295,
+            8295
+          ]
+        },
+        "id": {
+          "alerts": 0,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            0,
+            0,
+            0
+          ]
+        },
+        "model": {
+          "alerts": 8247,
+          "hit": [
+            8223,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            10293,
+            10833
+          ]
+        },
+        "rules": {
+          "alerts": 8247,
+          "hit": [
+            8223,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            10293,
+            10833
+          ]
+        },
+        "strict": {
+          "alerts": 8247,
+          "hit": [
+            8223,
+            8247,
+            8247
+          ],
+          "shown": [
+            8247,
+            8295,
+            8295
+          ]
+        }
+      },
+      "n": 8247,
+      "pool": 11651,
+      "reachable": 8247,
+      "wrong_id": 0
+    },
+    "new": {
+      "max_pool": 44,
+      "methods": {
+        "gate": {
+          "alerts": 2049,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            2049,
+            6021,
+            9610
+          ]
+        },
+        "id": {
+          "alerts": 0,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            0,
+            0,
+            0
+          ]
+        },
+        "model": {
+          "alerts": 2053,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            2053,
+            6158,
+            10255
+          ]
+        },
+        "rules": {
+          "alerts": 2053,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            2053,
+            6158,
+            10255
+          ]
+        },
+        "strict": {
+          "alerts": 13,
+          "hit": [
+            0,
+            0,
+            0
+          ],
+          "shown": [
+            13,
+            14,
+            14
+          ]
+        }
+      },
+      "n": 2053,
+      "pool": 31551,
+      "reachable": 0,
+      "wrong_id": 0
+    }
+  },
+  "train": 9659,
+  "train_pairs": [
+    503511,
+    38636
+  ]
+}

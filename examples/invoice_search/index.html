@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Dónde está la factura original? · Búsqueda en el archivo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#142d46;font:16px/1.48 system-ui,sans-serif}
+main{width:min(980px,94%);margin:0 auto;padding:24px 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #c0ccda}
+header span,.tag{font-size:12px;text-transform:uppercase;letter-spacing:1.35px;font-weight:750}
+header span:before{content:"";display:inline-block;width:11px;height:11px;background:#215fc6;margin-right:8px;border-radius:3px}
+a{color:#1b53a7;text-underline-offset:4px}h1{font-size:clamp(29px,4.7vw,46px);letter-spacing:-.04em;margin:19px 0 0;line-height:1.18}
+p{margin:8px 0 15px}label,small{font-size:14px;color:#39556e}select{font:inherit;cursor:pointer;border:1px solid #b5c5d5;border-radius:8px;padding:10px;color:#132e49;background:white;min-height:44px;font-weight:620;display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
+:focus-visible{outline:3px solid #bf5904;outline-offset:3px}
+.controls{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:13px}
+.metrics{background:#102d48;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;color:white;border-radius:14px;margin:17px 0;padding:16px 21px}
+.metrics b{display:block;color:#a6f1dc;font-size:clamp(23px,3.8vw,33px);font-weight:650;line-height:1.3}
+.metrics div{font-size:14px}#alerts{color:#ffd39e}
+.sheet{background:white;border-radius:14px;border:1px solid #d6dfeb;padding:20px;margin-top:12px}
+h2{font-size:21px;margin:0;letter-spacing:-.025em}table{width:100%;border-collapse:collapse;table-layout:fixed;margin:13px 0}
+td,th{text-align:right;padding:10px;border-bottom:1px solid #e8ecf1;font-variant-numeric:tabular-nums}
+th{font-size:14px;color:#3e576e;font-weight:630}td:first-child,th:first-child{text-align:left;width:32%}
+.active{background:#e3f1ff;color:#123f81;font-weight:660}
+#explain{margin:6px 0 0;padding:12px;background:#f0f5fc;border-left:4px solid #2974bd}
+#detail{font-size:15px;margin-top:10px}
+#evidence{display:flex;gap:8px;flex-wrap:wrap;padding-top:12px}
+.card{flex:1;min-width:135px;padding:12px;background:#f2f4f8;border-radius:8px;font-size:14px}.card strong{display:block;margin-bottom:7px}.yes{background:#dbf5ed;color:#085446}
+details{margin:17px 0 20px}summary{cursor:pointer;font-weight:600}footer{font-size:14px;border-top:1px solid #becdc9;padding-top:16px}
+@media(max-width:680px){main{padding-top:14px}.controls{grid-template-columns:1fr 1fr;gap:8px}.controls label:first-child{grid-column:span 2}
+select{font-size:14px;padding:6px}.sheet{padding:10px}td,th{padding:7px 3px;font-size:13px;overflow-wrap:anywhere}
+th{font-size:11px}.metrics{padding:12px;gap:10px}.metrics div{font-size:12px}.metrics b{font-size:22px}
+header,footer{font-size:13px}.row{gap:6px}h2{font-size:18px}}
+</style>
+<main>
+<header><span>Archivo de facturas</span><a href="https://github.com/alexmontejodeluna/ai-workflow-automation-engine/tree/main/examples/invoice_search" target="_blank" rel="noopener">Código y resultados ↗</a></header>
+<h1>¿Dónde está la factura original?</h1>
+<p id="scope"></p>
+<div class="controls">
+<label>Consulta simulada<select id="case">
+<option value="digit">Un dígito cambiado</option><option value="missing">Sin número</option>
+<option value="double">Un dígito cambiado y una libra más</option><option value="clean">Copia sin cambios</option>
+<option value="blind">Sin número y una libra más</option></select></label>
+<label>Orden de búsqueda<select id="method"><option value="gate">Modelo · Dos señales</option><option value="strict">Modelo · Día e importe</option>
+<option value="model">Modelo sin filtro</option><option value="rules">Reglas fijas</option><option value="id">Número exacto</option></select></label>
+<label>Máximo de resultados<select id="k"><option>1</option><option selected>3</option><option>5</option></select></label>
+</div>
+<section class="metrics" aria-live="polite">
+<div>Originales encontrados<b id="hit"></b></div><div>Originales omitidos<b id="miss"></b></div><div>Alertas en altas nuevas<b id="alerts"></b></div>
+</section>
+<section class="sheet">
+<h2 id="title"></h2>
+<table aria-label="Comparación de métodos"><thead><tr><th>Método</th><th>Aciertos</th><th>Filas sugeridas</th><th>Falsas alertas¹</th></tr></thead><tbody id="body"></tbody></table>
+<p id="explain" role="status"></p><p id="detail"></p>
+<small id="foot"></small>
+</section>
+<section class="sheet">
+<div class="tag">Un caso del ensayo</div>
+<h2>El número coincide con otra venta</h2>
+<p id="story"></p><div id="evidence"></div>
+</section>
+<details><summary>Qué se ha medido y qué queda pendiente</summary>
+<p id="notes"></p>
+<p>El índice busca el mismo importe o un número idéntico o a un dígito de distancia. Las reglas suman puntos y el modelo aprende a ordenar con los datos anteriores a julio de 2011. El primer filtro exige dos señales entre número idéntico o cercano, fecha exacta e importe exacto. El segundo exige el día y el importe. Se añadió después de conocer los resultados y se evaluó con los mismos datos. Los empates se resuelven por número ascendente.</p>
+<p>Las copias y alteraciones son simuladas. El día siempre es correcto. El archivo está congelado, por lo que incluye fechas posteriores a algunas consultas. Las filas sugeridas miden el tamaño de las listas. El tiempo de revisión y las decisiones de una persona quedan fuera de esta prueba.</p>
+<p>Fuente adaptada y agregada por transacción · Chen, D. (2015). <a href="https://doi.org/10.24432/C5BW33">Online Retail, UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p></details>
+<footer><span>Alejandro Montejo de Luna</span><a href="https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49186681418" target="_blank" rel="noopener">Ver ejecución en GitHub ↗</a></footer>
+</main>
+<script id="data" type="application/json">{"archive":8247,"data":{"invoices":19959,"lines":541909,"sha256":"f5385cbb54bbebf7196389109c6b0621faab0c304e3702548165e71c84aede8b","source":"https://archive.ics.uci.edu/static/public/352/online+retail.zip"},"examples":{"collision":{"case":"digit","order":{"gate":[["near",true,true,true],["same",true,false,false],["near",true,false,false],["near",true,false,false],["near",true,false,false]],"id":[["same",true,false,false]],"model":[["near",true,true,true],["same",true,false,false],["near",true,false,false],["near",true,false,false],["near",true,false,false]],"rules":[["same",true,false,false],["near",true,true,true],["near",true,false,false],["near",true,false,false],["near",true,false,false]],"strict":[["near",true,true,true]]},"pool":8},"false_alert":{"case":"new","order":{"gate":[["near",true,false,false]],"id":[],"model":[["near",true,false,false],["near",false,false,false]],"rules":[["near",true,false,false],["near",false,false,false]],"strict":[]},"pool":2},"second_or_third":{"case":"double","order":{"gate":[["near",true,false,false],["near",true,false,false],["near",true,false,true],["near",true,false,false],["near",true,false,false]],"id":[],"model":[["near",true,false,false],["near",true,false,false],["near",true,false,true],["near",true,false,false],["near",true,false,false]],"rules":[["near",true,false,false],["near",true,false,false],["near",true,false,true],["near",true,false,false],["near",true,false,false]],"strict":[]},"pool":7}},"k":[1,3,5],"new":2053,"scenarios":{"blind":{"max_pool":8,"methods":{"gate":{"alerts":11,"hit":[0,0,0],"shown":[11,11,11]},"id":{"alerts":0,"hit":[0,0,0],"shown":[0,0,0]},"model":{"alerts":1054,"hit":[0,0,0],"shown":[1054,1298,1339]},"rules":{"alerts":1054,"hit":[0,0,0],"shown":[1054,1298,1339]},"strict":{"alerts":11,"hit":[0,0,0],"shown":[11,11,11]}},"n":8247,"pool":1351,"reachable":0,"wrong_id":0},"clean":{"max_pool":47,"methods":{"gate":{"alerts":8247,"hit":[8247,8247,8247],"shown":[8247,24587,39932]},"id":{"alerts":8247,"hit":[8247,8247,8247],"shown":[8247,8247,8247]},"model":{"alerts":8247,"hit":[8247,8247,8247],"shown":[8247,24741,41230]},"rules":{"alerts":8247,"hit":[8247,8247,8247],"shown":[8247,24741,41230]},"strict":{"alerts":8247,"hit":[8247,8247,8247],"shown":[8247,8295,8295]}},"n":8247,"pool":135491,"reachable":8247,"wrong_id":0},"digit":{"max_pool":47,"methods":{"gate":{"alerts":8247,"hit":[8244,8247,8247],"shown":[8247,20122,29372]},"id":{"alerts":3603,"hit":[0,0,0],"shown":[3603,3603,3603]},"model":{"alerts":8247,"hit":[8244,8247,8247],"shown":[8247,24730,41133]},"rules":{"alerts":8247,"hit":[7075,8247,8247],"shown":[8247,24730,41133]},"strict":{"alerts":8247,"hit":[8244,8247,8247],"shown":[8247,8295,8295]}},"n":8247,"pool":124627,"reachable":8247,"wrong_id":3603},"double":{"max_pool":27,"methods":{"gate":{"alerts":8247,"hit":[2889,5167,6464],"shown":[8247,20105,29347]},"id":{"alerts":3603,"hit":[0,0,0],"shown":[3603,3603,3603]},"model":{"alerts":8247,"hit":[2889,5167,6464],"shown":[8247,24730,41131]},"rules":{"alerts":8247,"hit":[2452,5120,6455],"shown":[8247,24730,41131]},"strict":{"alerts":11,"hit":[0,0,0],"shown":[11,11,11]}},"n":8247,"pool":122585,"reachable":8247,"wrong_id":3603},"missing":{"max_pool":26,"methods":{"gate":{"alerts":8247,"hit":[8223,8247,8247],"shown":[8247,8295,8295]},"id":{"alerts":0,"hit":[0,0,0],"shown":[0,0,0]},"model":{"alerts":8247,"hit":[8223,8247,8247],"shown":[8247,10293,10833]},"rules":{"alerts":8247,"hit":[8223,8247,8247],"shown":[8247,10293,10833]},"strict":{"alerts":8247,"hit":[8223,8247,8247],"shown":[8247,8295,8295]}},"n":8247,"pool":11651,"reachable":8247,"wrong_id":0},"new":{"max_pool":44,"methods":{"gate":{"alerts":2049,"hit":[0,0,0],"shown":[2049,6021,9610]},"id":{"alerts":0,"hit":[0,0,0],"shown":[0,0,0]},"model":{"alerts":2053,"hit":[0,0,0],"shown":[2053,6158,10255]},"rules":{"alerts":2053,"hit":[0,0,0],"shown":[2053,6158,10255]},"strict":{"alerts":13,"hit":[0,0,0],"shown":[13,14,14]}},"n":2053,"pool":31551,"reachable":0,"wrong_id":0}},"train":9659,"train_pairs":[503511,38636]}</script>
+<script>
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('data').textContent);
+const fmt=x=>x.toLocaleString('es-ES');
+const methods={id:'Número exacto',rules:'Reglas fijas',model:'Modelo sin filtro',gate:'Modelo · Dos señales',strict:'Modelo · Día e importe'};
+const notes={clean:'Todos los campos se conservan.',digit:'Un dígito del número cambia y el importe se conserva.',missing:'El número desaparece. Solo quedan la fecha y el importe.',double:'Se cambia un dígito y se añade una libra al importe.',blind:'Sin número y con el importe alterado, ninguno de los dos índices puede recuperar el original.'};
+$('scope').textContent='Busca entre '+fmt(db.archive)+' ventas históricas. Cambia la consulta y decide cuántos resultados podría revisar una persona.';
+$('foot').textContent='¹ Se prueban aparte '+fmt(db.new)+' ventas nuevas, sin alteraciones y ausentes del archivo. Cada lista no vacía cuenta como una falsa alerta. Esta columna se mantiene al cambiar el error simulado.';
+$('notes').textContent=fmt(db.data.lines)+' líneas de venta de un comercio británico. Se usaron '+fmt(db.train)+' transacciones para entrenar y '+fmt(db.archive+db.new)+' para evaluar. No se cargan documentos ni se hacen asientos.';
+function render(){
+ const scenario=$('case').value,method=$('method').value,k=Number($('k').value),i=db.k.indexOf(k);
+ const r=db.scenarios[scenario],m=r.methods[method],nc=db.scenarios.new.methods;
+ $('hit').textContent=fmt(m.hit[i]);$('miss').textContent=fmt(r.n-m.hit[i]);$('alerts').textContent=fmt(nc[method].alerts);
+ $('title').textContent=fmt(r.n)+' búsquedas · Hasta '+k+(k===1?' resultado':' resultados');
+ $('body').replaceChildren();
+ for(const [key,name] of Object.entries(methods)){
+  const tr=document.createElement('tr');if(key===method)tr.className='active';
+  const y=r.methods[key];
+  for(const s of [name,fmt(y.hit[i]),fmt(y.shown[i]),fmt(nc[key].alerts)]){const cell=document.createElement('td');cell.textContent=s;tr.appendChild(cell);}
+  $('body').appendChild(tr);
+ }
+ $('explain').textContent=notes[scenario]+' '+(r.wrong_id?fmt(r.wrong_id)+' consultas coinciden por número con otra venta.':'');
+ $('detail').textContent='Con '+methods[method].toLowerCase()+', la lista incluye el original en el '+(100*m.hit[i]/r.n).toFixed(2).replace('.',',')+' % de las búsquedas. En total se muestran '+fmt(m.shown[i])+' filas.'+(method==='strict'?' Esta variante se diseñó tras ver el primer resultado y reutiliza los mismos datos.':'');
+ const example=db.examples.collision,items=example.order[method].slice(0,k);
+ $('story').textContent='Ejemplo fijo con un dígito cambiado. Así ordena los candidatos el método elegido. La etiqueta «Original» indica qué registro se buscaba.';
+ $('evidence').replaceChildren();
+ for(const [n,[id,day,cash,real]] of items.entries()){
+  const box=document.createElement('div');box.className=real?'card yes':'card';
+  const h=document.createElement('strong');h.textContent=(n+1)+' · '+(real?'Original':'Otra venta');box.appendChild(h);
+  const a=document.createElement('div');a.textContent=({same:'Número idéntico',near:'Difiere un dígito',other:'Número distinto',missing:'Sin número'})[id]+' · '+(day?'Mismo día':'Otro día')+' · '+(cash?'Igual importe':'Otro importe');box.appendChild(a);$('evidence').appendChild(box);
+ }
+}
+for(const x of ['case','method','k'])$(x).addEventListener('change',render);
+render();
+</script>
+</html>
