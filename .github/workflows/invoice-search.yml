@@ -1,0 +1,41 @@
+name: Invoice search benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/invoice_search/**'
+      - '.github/workflows/invoice-search.yml'
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: examples/invoice_search
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check search and viewer offline
+        run: |
+          if test -f results.json; then
+            python -m unittest -v
+            python build.py --check
+            node check.cjs
+          fi
+      - name: Reproduce on public UCI data
+        run: |
+          set -eo pipefail
+          python -m pip install openpyxl==3.1.5
+          curl --retry 3 --max-time 100 -fsSL 'https://archive.ics.uci.edu/static/public/352/online+retail.zip' -o retail.zip
+          if test -f results.json; then
+            python evaluate.py retail.zip --check results.json
+          else
+            python evaluate.py retail.zip
+          fi
