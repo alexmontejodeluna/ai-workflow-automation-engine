@@ -1,5 +1,9 @@
 # Enterprise AI Workflow Automation Engine (`ai-workflow-automation-engine`)
 
+**[¿Una factura o dos? · Try the PDF and scan comparison](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/5566951bc908bd31740885c475e212febc6f6a6f/examples/invoice_formats/index.html)** · [Code and decision table](examples/invoice_formats) · [Tesseract run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49184901022) · [Replay and tests](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49185379896)
+
+Open pair 31 and switch to supplier + total. Both entries show €157.30, but their tax breakdowns differ. Across 48 synthetic pairs this shortcut incorrectly merged 16. Comparing eight fields recognized 24 copies and sent the other 24 to review. This is a separate upstream experiment. The FastAPI ledger below still relies on the source ID, vendor and total.
+
 **[Probar demo · Try the interactive invoice lab](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/625f7ca8c638f08fe83083e0b608d691221aa4d1/examples/invoice_lab/web/index.html)** · [Python implementation](examples/invoice_lab) · [Verified Ollama run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/48916690092)
 
 Start with the temporary ERP failure. Select **Reenviar factura** to see two delivery attempts and one posting, then switch to **Soporte** to check access controls. The browser runs a trained classifier and invoice rules with synthetic inputs. The example uses a simulated ERP and a recorded Qwen suggestion. The Python version can call Ollama locally.
