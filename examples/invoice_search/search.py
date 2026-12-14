@@ -105,6 +105,8 @@ def rank(q, candidates, model):
         "rules": [n for n, _ in sorted(fixed, key=lambda x: -rules(x[1]))],
         "model": [n for n, _ in learned],
         "gate": [n for n, f in learned if supported(f)],
+        # Exploratory variant added after the initial benchmark. Rank stays fixed.
+        "strict": [n for n, f in learned if f[1] and f[2]],
     }
 
 

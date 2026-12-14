@@ -6,7 +6,7 @@ from pathlib import Path
 from search import Index, Ranker, split, probes, rank, Document
 from source import load
 
-METHODS = ("id", "rules", "model", "gate")
+METHODS = ("id", "rules", "model", "gate", "strict")
 CASES = ("clean", "digit", "missing", "double", "blind", "new")
 K = (1, 3, 5)
 
@@ -82,7 +82,7 @@ if __name__ == "__main__":
     report = dict(data=data, **evaluate(documents))
     print("ARCHIVE_METRIC", data, report["train"], report["archive"], report["new"])
     for name,r in report["scenarios"].items():
-        print("ARCHIVE_METRIC", name, r["n"], r["wrong_id"], r["methods"]["gate"])
+        print("ARCHIVE_METRIC", name, r["n"], r["wrong_id"], r["methods"]["strict"])
     print("SEARCH_RECORD", json.dumps(report, separators=(",", ":"), sort_keys=True))
     if args.check and json.loads(args.check.read_text(encoding="utf-8")) != report:
         raise SystemExit("Results differ. Compare source digest and protocol.")
