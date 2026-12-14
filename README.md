@@ -1,5 +1,9 @@
 # Enterprise AI Workflow Automation Engine (`ai-workflow-automation-engine`)
 
+**[¿Dónde está la factura original? · Search the invoice archive](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/61b2a7585a425e32b4e418d9499034e5d99faf44/examples/invoice_search/index.html)** · [Code and evaluation](examples/invoice_search) · [Verified run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49187151818)
+
+With one simulated digit error, a learned ranker put 8,244 of 8,247 originals first, compared with 7,075 for fixed rules. Try changing the amount as well to see why fewer alerts can mean more missed matches. Based on aggregated UCI Online Retail sales.
+
 **[¿Una factura o dos? · Try the PDF and scan comparison](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/5566951bc908bd31740885c475e212febc6f6a6f/examples/invoice_formats/index.html)** · [Code and decision table](examples/invoice_formats) · [Tesseract run](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49184901022) · [Replay and tests](https://github.com/alexmontejodeluna/ai-workflow-automation-engine/actions/runs/49185379896)
 
 Open pair 31 and switch to supplier + total. Both entries show €157.30, but their tax breakdowns differ. Across 48 synthetic pairs this shortcut incorrectly merged 16. Comparing eight fields recognized 24 copies and sent the other 24 to review. This is a separate upstream experiment. The FastAPI ledger below still relies on the source ID, vendor and total.
