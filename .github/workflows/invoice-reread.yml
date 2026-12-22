@@ -38,5 +38,6 @@ jobs:
           if test -f record.json; then
             python lab.py
             python verify.py
-            node check.cjs
+            npm install --prefix "$RUNNER_TEMP/reread" --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
+            CHROME="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/reread/node_modules" node check.cjs
           fi

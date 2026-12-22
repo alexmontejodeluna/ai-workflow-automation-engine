@@ -1,0 +1,190 @@
+{
+  "env": {
+    "ocr": "tesseract 5.3.4",
+    "pillow": "11.3.0",
+    "language": "eng",
+    "psm": 6
+  },
+  "reads": {
+    "F-01": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 100.00 21.00 121.00",
+      "FACTURA 110.00 23.10 133.10"
+    ],
+    "F-02": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 100.00 21.00 121.00",
+      "FACTURA 110.00 11.00 121.00"
+    ],
+    "F-03": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 100.00 21.00 121.00",
+      "FACTURA 100.00 21.00 121.00"
+    ],
+    "F-04": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 110.00 23.10 133.10",
+      "OFERTA 100.00 21.00 121.00"
+    ],
+    "F-05": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 110.00 11.00 121.00",
+      "OFERTA 100.00 21.00 121.00"
+    ],
+    "F-06": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 100.00 21.00 121.00",
+      "OFERTA 100.00 21.00 121.00"
+    ],
+    "F-07": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 200.00 42.00 242.00",
+      "FACTURA 220.00 46.20 266.20"
+    ],
+    "F-08": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 200.00 42.00 242.00",
+      "FACTURA 220.00 22.00 242.00"
+    ],
+    "F-09": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 200.00 42.00 242.00",
+      "FACTURA 200.00 42.00 242.00"
+    ],
+    "F-10": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 220.00 46.20 266.20",
+      "OFERTA 200.00 42.00 242.00"
+    ],
+    "F-11": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 220.00 22.00 242.00",
+      "OFERTA 200.00 42.00 242.00"
+    ],
+    "F-12": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 200.00 42.00 242.00",
+      "OFERTA 200.00 42.00 242.00"
+    ],
+    "F-13": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 300.00 63.00 363.00",
+      "FACTURA 330.00 69.30 399.30"
+    ],
+    "F-14": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 300.00 63.00 363.00",
+      "FACTURA 330.00 33.00 363.00"
+    ],
+    "F-15": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 300.00 63.00 363.00",
+      "FACTURA 300.00 63.00 363.00"
+    ],
+    "F-16": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 330.00 69.30 399.30",
+      "OFERTA 300.00 63.00 363.00"
+    ],
+    "F-17": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 330.00 33.00 363.00",
+      "OFERTA 300.00 63.00 363.00"
+    ],
+    "F-18": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 300.00 63.00 363.00",
+      "OFERTA 300.00 63.00 363.00"
+    ],
+    "F-19": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 400.00 84.00 484.00",
+      "FACTURA 440.00 92.40 532.40"
+    ],
+    "F-20": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 400.00 84.00 484.00",
+      "FACTURA 440.00 44.00 484.00"
+    ],
+    "F-21": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 400.00 84.00 484.00",
+      "FACTURA 400.00 84.00 484.00"
+    ],
+    "F-22": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 440.00 92.40 532.40",
+      "OFERTA 400.00 84.00 484.00"
+    ],
+    "F-23": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 440.00 44.00 484.00",
+      "OFERTA 400.00 84.00 484.00"
+    ],
+    "F-24": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 400.00 84.00 484.00",
+      "OFERTA 400.00 84.00 484.00"
+    ],
+    "F-25": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 500.00 105.00 605.00",
+      "FACTURA 550.00 115.50 665.50"
+    ],
+    "F-26": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 500.00 105.00 605.00",
+      "FACTURA 550.00 55.00 605.00"
+    ],
+    "F-27": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 500.00 105.00 605.00",
+      "FACTURA 500.00 105.00 605.00"
+    ],
+    "F-28": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 550.00 115.50 665.50",
+      "OFERTA 500.00 105.00 605.00"
+    ],
+    "F-29": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 550.00 55.00 605.00",
+      "OFERTA 500.00 105.00 605.00"
+    ],
+    "F-30": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 500.00 105.00 605.00",
+      "OFERTA 500.00 105.00 605.00"
+    ],
+    "F-31": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 600.00 126.00 726.00",
+      "FACTURA 660.00 138.60 798 .60"
+    ],
+    "F-32": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 600.00 126.00 726.00",
+      "FACTURA 660.00 66.00 726.00"
+    ],
+    "F-33": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "OFERTA 600.00 126.00 726.00",
+      "FACTURA 600.00 126.00 726.00"
+    ],
+    "F-34": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 660.00 138.60 798 .60",
+      "OFERTA 600.00 126.00 726.00"
+    ],
+    "F-35": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 660.00 66.00 726.00",
+      "OFERTA 600.00 126.00 726.00"
+    ],
+    "F-36": [
+      "DOCUMENTO BASE IVA TOTAL",
+      "FACTURA 600.00 126.00 726.00",
+      "OFERTA 600.00 126.00 726.00"
+    ]
+  }
+}
