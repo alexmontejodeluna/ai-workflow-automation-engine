@@ -6,7 +6,7 @@ from lab import report
 root = Path(__file__).parent
 record = json.loads((root / "record.json").read_text(encoding="utf-8"))
 html = (root / "index.html").read_text(encoding="utf-8")
-saved = json.loads(html.split('<script type="application/json" id="data">')[1].split('</script>')[0])
+saved = json.loads(html.split('<div id="data" hidden>')[1].split('</div>')[0])
 fresh = report(record)
 assert saved == fresh, "The viewer no longer matches the original engine. Inspect before release."
 assert fresh["summary"]["changes"] == 11
