@@ -1,0 +1,42 @@
+name: Invoice reread
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/invoice_reread/**'
+      - 'src/workflow_engine/**'
+      - '.github/workflows/invoice-reread.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    defaults:
+      run:
+        working-directory: examples/invoice_reread
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Set up and check the ERP controls
+        run: |
+          echo "PYTHONPATH=$GITHUB_WORKSPACE/src" >> "$GITHUB_ENV"
+          python -m pip install -r requirements.txt
+          PYTHONPATH=$GITHUB_WORKSPACE/src python -m unittest -v
+      - name: Read synthetic documents with Tesseract
+        if: github.event_name == 'workflow_dispatch' || hashFiles('examples/invoice_reread/record.json') == ''
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-eng fonts-dejavu-core
+          export OMP_THREAD_LIMIT=1
+          python scan.py | tee fresh.log
+          python lab.py fresh.log
+      - name: Verify the recorded inputs and interactive lesson
+        run: |
+          if test -f record.json; then
+            python lab.py
+            python verify.py
+            node check.cjs
+          fi
