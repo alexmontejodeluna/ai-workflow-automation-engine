@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="570" viewBox="0 0 1040 570" role="img" aria-labelledby="title desc">
+<title id="title">Una oferta y una factura en la misma página</title>
+<desc id="desc">En 36 documentos simulados, la selección por etiqueta produjo 34 asientos correctos y dos documentos retenidos. El reenvío de ambas lecturas generó errores en once documentos, cinco de ellos con un asiento adicional.</desc>
+<rect width="1040" height="570" fill="#102f3c" rx="22"/>
+<g font-family="system-ui,Arial,sans-serif" fill="#fff">
+<text x="44" y="52" font-weight="650" font-size="17" letter-spacing="2" fill="#8fe0ce">LABORATORIO DE IA APLICADA   /   OCR Y ERP</text>
+<text x="44" y="112" font-size="41" font-weight="700">¿Qué importe llega al ERP?</text>
+<text x="44" y="155" font-size="23" fill="#dbedec">36 documentos sintéticos · Una fila de oferta y otra de factura</text>
+<rect x="44" y="197" width="17" height="17" rx="4" fill="#88dfca"/><text x="71" y="212" font-size="20">Un asiento correcto</text>
+<rect x="376" y="197" width="17" height="17" rx="4" fill="#ffb189"/><text x="403" y="212" font-size="20">Con algún error</text>
+<rect x="674" y="197" width="17" height="17" rx="4" fill="#c2d2e7"/><text x="701" y="212" font-size="20">Sin asiento</text>
+<text x="44" y="274" font-size="22" font-weight="600">Reenviar A y B</text><rect x="270" y="246" width="457" height="41" rx="5" fill="#88dfca"/><text x="498.5" y="274" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">23</text><rect x="730" y="246" width="217" height="41" rx="5" fill="#ffb189"/><text x="838.5" y="274" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">11</text><rect x="950" y="246" width="37" height="41" rx="5" fill="#c2d2e7"/><text x="968.5" y="274" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">2</text>
+<text x="44" y="335" font-size="22" font-weight="600">Revisar después</text><rect x="270" y="307" width="457" height="41" rx="5" fill="#88dfca"/><text x="498.5" y="335" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">23</text><rect x="730" y="307" width="217" height="41" rx="5" fill="#ffb189"/><text x="838.5" y="335" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">11</text><rect x="950" y="307" width="37" height="41" rx="5" fill="#c2d2e7"/><text x="968.5" y="335" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">2</text>
+<text x="44" y="396" font-size="22" font-weight="600">Comparar antes</text><rect x="270" y="368" width="457" height="41" rx="5" fill="#88dfca"/><text x="498.5" y="396" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">23</text><rect x="730" y="368" width="257" height="41" rx="5" fill="#c2d2e7"/><text x="858.5" y="396" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">13</text>
+<text x="44" y="457" font-size="22" font-weight="600">Solo etiqueta B</text><rect x="270" y="429" width="677" height="41" rx="5" fill="#88dfca"/><text x="608.5" y="457" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">34</text><rect x="950" y="429" width="37" height="41" rx="5" fill="#c2d2e7"/><text x="968.5" y="457" text-anchor="middle" fill="#102f3c" font-size="20" font-weight="700">2</text>
+<path d="M44 495H991" stroke="#48737d"/>
+<text x="44" y="537" font-size="18" fill="#dbedec">Tesseract 5.3.4 · ERP simulado</text><text x="990" y="537" text-anchor="end" font-size="18" fill="#8fe0ce">Alejandro Montejo de Luna</text>
+</g></svg>

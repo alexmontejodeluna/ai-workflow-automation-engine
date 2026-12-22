@@ -39,5 +39,8 @@ jobs:
             python lab.py
             python verify.py
             npm install --prefix "$RUNNER_TEMP/reread" --ignore-scripts --no-audit --no-fund playwright-core@1.55.1
-            CHROME="$(command -v google-chrome)" NODE_PATH="$RUNNER_TEMP/reread/node_modules" node check.cjs
+            export CHROME="$(command -v google-chrome)"
+            export NODE_PATH="$RUNNER_TEMP/reread/node_modules"
+            node check.cjs
+            node preview.cjs 'https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/ai-workflow-automation-engine/180bc8909d46b9414bcf20e8dbc96069e2cfc968/examples/invoice_reread/index.html' || echo "::warning::External viewer unavailable. Use the downloaded HTML."
           fi
